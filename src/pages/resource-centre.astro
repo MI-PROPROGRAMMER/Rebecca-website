@@ -1,0 +1,207 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const modules = [
+  { n: '01', name: 'Social Licence & the HI Promise' },
+  { n: '02', name: 'Human-Centric AI Design' },
+  { n: '03', name: 'The Productivity Paradox' },
+  { n: '04', name: 'Reskilling the Workforce' },
+];
+---
+
+<Base
+  title="Resource Centre — SNR Solutions ByDesign®"
+  description="Watch and Listen: conversations on strategy, culture, technology and what it takes to lead through the Human-AI shift. Plus The Fifth Element, a monthly research-backed letter."
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid page-hero__grid--wide">
+      <div>
+        <span class="eyebrow">Resource Centre</span>
+        <h1>Real conversations. Thought provoking. <em>Unfiltered.</em></h1>
+        <p class="lede">
+          Conversations on strategy, culture, technology and what it actually takes to lead
+          through the Human-AI shift.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Watch and Listen  ───────────── -->
+  <section class="section watch" id="watch-and-listen">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <span class="eyebrow">Watch and listen</span>
+        <h2>Human Intelligence LinkedIn Live modules</h2>
+        <p class="lede">
+          Every week for twelve weeks, we’re getting into what Human Intelligence actually looks
+          like in practice — live, unscripted, and out loud. Each session takes on a different
+          piece of the shift from the AI revolution to the Human Intelligence revolution.
+        </p>
+        <p class="watch__partner">Proudly organised by meetmagic</p>
+      </div>
+
+      <ol class="watch__grid">
+        {modules.map((m) => (
+          <li class="watch__item reveal">
+            <article>
+              <span class="watch__n">Module {m.n}</span>
+              <h3>{m.name}</h3>
+              <span class="watch__cta">Watch the session</span>
+            </article>
+          </li>
+        ))}
+      </ol>
+
+      <p class="watch__note reveal">
+        Twelve modules in total. Links go live as each session is recorded.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────  The Fifth Element  ───────────── -->
+  <section class="chapter-dark section fifth" id="the-fifth-element">
+    <div class="shell">
+      <div class="fifth__head">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--light">The Fifth Element</span>
+          <h2>Monthly. Thought provoking. Research backed.</h2>
+          <p class="lede">
+            Exploring the shift into the 5th revolution, and the elements that make it possible.
+            Sent when there’s genuinely something worth saying.
+          </p>
+
+          <form class="fifth__form" action="https://formspree.io/f/REPLACE_ME" method="POST">
+            <label for="subscribe-email">Email address</label>
+            <div class="fifth__row">
+              <input
+                id="subscribe-email" name="email" type="email" required
+                autocomplete="email" placeholder="you@company.com"
+              />
+              <button class="btn btn--gold" type="submit">Subscribe</button>
+            </div>
+            <p class="fifth__fine">No cadence promises. Unsubscribe any time.</p>
+          </form>
+        </div>
+
+        <figure class="fifth__cover reveal">
+          <img src="/images/fifth-element.jpg" alt="The Fifth Element" width="600" height="600" loading="lazy" />
+        </figure>
+      </div>
+
+      <article class="fifth__latest reveal">
+        <span class="eyebrow eyebrow--light">Latest — 12 August 2026</span>
+        <h3>The system that never needed a strategy deck</h3>
+        <p>
+          A forest doesn’t hold quarterly reviews. It doesn’t run engagement surveys or appoint a
+          chief transformation officer. And yet it has been adapting, self-correcting and thriving
+          through radical environmental change for millions of years.
+        </p>
+        <p>The reason is deceptively simple. It has a feedback loop that actually works…</p>
+        <a class="btn btn--ghost-light" href="#the-fifth-element">Read more</a>
+      </article>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  .watch__partner {
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 1.4rem;
+  }
+
+  .watch__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.3rem;
+  }
+  .watch__item article {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    height: 100%;
+    background: var(--bone-deep);
+    border: 1px solid var(--rule);
+    border-radius: 4px 4px 4px 40px;
+    padding: 1.7rem 1.5rem 1.9rem;
+    transition: border-color 0.25s ease, transform 0.25s ease;
+  }
+  .watch__item:hover article { border-color: var(--bronze); transform: translateY(-3px); }
+  .watch__n {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--bronze-deep);
+  }
+  .watch__item h3 { font-size: 1.28rem; }
+  .watch__cta {
+    margin-top: auto;
+    padding-top: 0.8rem;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--plum-700);
+  }
+  .watch__cta::after { content: ' →'; }
+  .watch__note { margin-top: 2rem; font-size: 0.88rem; color: var(--ink-mute); }
+
+  .fifth__head h2 { margin-bottom: 1.2rem; }
+
+  .fifth__head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.55fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  }
+  .fifth__cover { margin: 0; }
+  .fifth__cover img {
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    width: 100%;
+  }
+
+  .fifth__form { margin-top: 2.2rem; max-width: 30rem; }
+  .fifth__form label {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #bfb3cb;
+    margin-bottom: 0.6rem;
+  }
+  .fifth__row { display: flex; gap: 0.7rem; flex-wrap: wrap; }
+  .fifth__row input {
+    flex: 1 1 15rem;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--bone);
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    padding: 0.9em 1.3em;
+  }
+  .fifth__row input::placeholder { color: #7d7189; }
+  .fifth__row input:focus { border-color: var(--bronze); background: rgba(255, 255, 255, 0.07); }
+  .fifth__fine { font-size: 0.78rem; color: #a99cb5; margin-top: 0.9rem; }
+
+  .fifth__latest { margin-top: clamp(2.5rem, 5vw, 4rem); max-width: 64ch; }
+  .fifth__latest h3 { margin-bottom: 1.1rem; }
+  .fifth__latest .btn { margin-top: 1.4rem; }
+
+  @media (max-width: 900px) {
+    .fifth__head { grid-template-columns: 1fr; }
+    .fifth__cover { order: -1; max-width: 280px; }
+  }
+</style>

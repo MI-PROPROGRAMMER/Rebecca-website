@@ -1,0 +1,499 @@
+---
+import Base from '../layouts/Base.astro';
+import MethodRing from '../components/MethodRing.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const fractures = [
+  {
+    label: 'Strategy',
+    text: 'Strategy is clear at the top and chaotic by the time it reaches the floor.',
+  },
+  {
+    label: 'Culture',
+    text: 'Culture has “people-first” on the wall, and no real way to live it once AI enters the picture.',
+  },
+  {
+    label: 'Technology',
+    text: 'AI gets bolted onto processes nobody redesigned. The money is spent. The return is lost.',
+  },
+];
+
+const services = [
+  {
+    kicker: '3-day signature programme',
+    name: 'Essentials Training',
+    text: 'A three-day foundation in the five QuantumFusion® principles, spaced across six weeks with real application in your organisation between sessions.',
+    who: 'Executive, senior and emerging leaders seeking immediate insights.',
+    img: '/images/svc-essentials.jpg',
+    href: '/services#essentials-training',
+  },
+  {
+    kicker: 'Three private spots',
+    name: 'Leadership Sounding Board',
+    text: 'Six private one-to-one sessions for chief-level leaders navigating AI pressure, exposure and ambiguity, plus support between sessions.',
+    who: 'The leader spending money on a pilot that hasn’t delivered, who needs a sounding board, not another framework.',
+    img: '/images/svc-sounding-board.jpg',
+    href: '/services#leadership-sounding-board',
+  },
+  {
+    kicker: 'Onsite team engagement',
+    name: 'Leadership Immersion',
+    text: 'Formal, onsite coaching delivered through the lens of QuantumFusion®, for leadership teams building long-term strategy execution.',
+    who: 'Teams, not individuals — building coherence and conscious leadership at scale.',
+    img: '/images/svc-immersion.jpg',
+    href: '/services#leadership-immersion',
+  },
+  {
+    kicker: 'For events',
+    name: 'Keynote Speaking',
+    text: 'Future-focused keynotes on people-first leadership, the Human-to-AI shift, and operating models for the 5th revolution.',
+    who: 'Event organisers, conferences and in-house leadership summits.',
+    img: '/images/svc-keynote.jpg',
+    href: '/services#keynote-speaking',
+  },
+];
+---
+
+<Base>
+  <!-- ─────────────  Hero  ───────────── -->
+  <section class="hero">
+    <div class="shell hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">Human-to-AI Transformation Partner</span>
+        <h1>
+          Lead your people through the <em>Human-AI</em> era
+        </h1>
+        <p class="lede hero__lede">
+          Most leaders chasing AI results right now have already spent real money on a pilot
+          that hasn’t delivered. Their people are scared, resistant or quietly checked out.
+          And underneath it all, a fear they’d never say out loud in the boardroom: that
+          they’ll win the quarter and lose the soul of the company they spent years building.
+        </p>
+        <p class="hero__method">
+          <span class="qf">QuantumFusion<sup>®</sup></span> is the practical method that brings
+          Human Intelligence into how strategy, culture and technology operate together, so AI
+          adoption never outpaces human readiness.
+        </p>
+        <div class="hero__actions">
+          <a class="btn btn--solid" href="/contact">Book a discovery call</a>
+          <a class="btn btn--ghost" href="/services">Training and coaching</a>
+        </div>
+      </div>
+
+      <figure class="hero__portrait">
+        <img
+          src="/images/rebecca-hero.jpg"
+          alt="Rebecca Klaassen, creator of QuantumFusion and founder of SNR Solutions ByDesign"
+          width="900" height="1200" fetchpriority="high"
+        />
+      </figure>
+    </div>
+
+    <div class="shell">
+      <p class="hero__trust">
+        Built over 20+ years of leading enterprise transformation.
+        Trusted by CEOs and senior leaders across Australia.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────  The fracture  ───────────── -->
+  <section class="section fracture">
+    <div class="shell">
+      <div class="fracture__head reveal">
+        <span class="eyebrow">The pattern</span>
+        <h2>The problem isn’t your strategy.<br />It’s that nobody connected the dots.</h2>
+      </div>
+
+      <div class="fracture__grid">
+        {fractures.map((f, i) => (
+          <article class="fracture__item reveal">
+            <span class="fracture__label">{f.label}</span>
+            <p>{f.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <p class="fracture__verdict reveal">
+        AI doesn’t fix a fractured culture. <em>It amplifies it.</em>
+      </p>
+    </div>
+  </section>
+
+  <!-- ─────────────  The method  ───────────── -->
+  <section class="chapter-dark section method-chapter" id="method">
+    <div class="shell">
+      <div class="method-chapter__intro">
+        <div class="method-chapter__intro-head">
+          <span class="eyebrow eyebrow--light">Introducing <span class="qf">QuantumFusion<sup>®</sup></span></span>
+          <h2>The Human-to-AI<br />transformation method</h2>
+        </div>
+        <div class="method-chapter__intro-body">
+          <p class="lede">
+            A practical framework that connects strategy, culture and technology, with human
+            intelligence at its core, brought into a single, coherent operating flow. So your
+            people, your direction and your tools finally move together.
+          </p>
+          <p>
+            Built on the fusion of ancient wisdom, neuroscience, ikigai, natural systems
+            thinking, lean rituals and good governance, with my own conscious leadership
+            thinking at the centre of it. Backed by the 5th Revolution Research Programme’s
+            independent study of 1,300 real cases of AI adoption.
+          </p>
+        </div>
+      </div>
+
+      <MethodRing />
+
+      <div class="method-chapter__wheel reveal">
+        <img
+          src="/images/quantumfusion-wheel.png"
+          alt="The QuantumFusion method wheel: Activate Energy, Align Direction, Create Coherence, Measure Outcomes and Adapt Feedback, ringed by strategy, prioritisation, execution and continuous improvement."
+          width="949" height="1024" loading="lazy"
+        />
+        <a class="btn btn--ghost-light" href="/about#method">Learn more about the method</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Meet Rebecca  ───────────── -->
+  <section class="section meet" id="rebecca">
+    <div class="shell meet__grid">
+      <figure class="meet__portrait reveal">
+        <img src="/images/rebecca-meet.jpg" alt="Rebecca Klaassen" width="900" height="1100" loading="lazy" />
+      </figure>
+
+      <div class="meet__copy reveal">
+        <span class="eyebrow">Meet Rebecca — creator of <span class="qf">QuantumFusion<sup>®</sup></span></span>
+        <h2>Business can perform brilliantly and stay human.</h2>
+        <p class="lede">
+          I believe humans and AI can co-exist to create real value together, throughout the
+          5th revolution. Twenty years inside transformation programmes has made me certain of it.
+        </p>
+        <p>
+          I learned this on warehouse floors and in boardrooms across APAC. The governance held.
+          The room didn’t. Because the human connection wasn’t there, in my team, or in myself.
+          That question became my life’s work. <span class="qf">QuantumFusion<sup>®</sup></span> is
+          what I built in response.
+        </p>
+
+        <blockquote class="meet__quote">
+          My conviction is simple. AI will amplify whatever is already in your culture.
+          <em>Choose carefully.</em>
+        </blockquote>
+
+        <div class="meet__where">
+          <span class="meet__where-label">Where I learned it</span>
+          <p class="meet__where-list">
+            Volvo Group · Wesfarmers · Microsoft · Commonwealth Superannuation Corporation
+          </p>
+        </div>
+
+        <ul class="meet__stats">
+          <li><strong>20+</strong><span>Years leading transformation</span></li>
+          <li><strong>HI</strong><span>Human Intelligence at the core</span></li>
+          <li><strong>5th</strong><span>Built for the 5th Revolution</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Ways to work  ───────────── -->
+  <section class="section ways" id="ways">
+    <div class="shell">
+      <div class="ways__head reveal">
+        <span class="eyebrow">Ways to work with me</span>
+        <h2>Four ways in.</h2>
+        <p class="lede">
+          We partner with curious, future-ready leaders willing to explore what sits beyond
+          traditional leadership models, blending human depth with technological evolution.
+          The method is industry-agnostic, designed to create coherence and adaptability
+          wherever people and systems need to evolve together.
+        </p>
+      </div>
+
+      <div class="ways__grid">
+        {services.map((s) => (
+          <a class="way reveal" href={s.href}>
+            <span class="way__media">
+              <img src={s.img} alt="" width="800" height="600" loading="lazy" />
+            </span>
+            <span class="way__body">
+              <span class="way__kicker">{s.kicker}</span>
+              <h3>{s.name}</h3>
+              <span class="way__text">{s.text}</span>
+              <span class="way__who">{s.who}</span>
+              <span class="way__more">Learn more</span>
+            </span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  /* ─── Hero ─── */
+  .hero { padding-block: clamp(3rem, 7vw, 6rem) clamp(3rem, 6vw, 5rem); }
+  .hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.75fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .hero h1 { margin-bottom: 1.6rem; }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 300;
+    color: var(--plum-700);
+  }
+  .hero__lede { margin-bottom: 1.5rem; }
+  .hero__method {
+    border-left: 2px solid var(--bronze);
+    padding-left: 1.4rem;
+    font-size: 1.02rem;
+    color: var(--ink-soft);
+    margin-bottom: 2.2rem;
+  }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.9rem; }
+
+  .hero__portrait { margin: 0; position: relative; }
+  .hero__portrait::before {
+    content: '';
+    position: absolute;
+    inset: 5% 6% -5% -6%;
+    border: 1px solid var(--rule);
+    border-radius: 999px 999px 12px 12px;
+    z-index: 0;
+  }
+  .hero__portrait img {
+    position: relative;
+    border-radius: 999px 999px 12px 12px;
+    object-fit: cover;
+    aspect-ratio: 3 / 4;
+    z-index: 1;
+  }
+
+  .hero__trust {
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--rule);
+    max-width: none;
+    font-size: 0.86rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-mute);
+  }
+
+  /* ─── Fracture ─── */
+  .fracture { background: var(--bone-deep); }
+  .fracture__head { max-width: 62ch; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .fracture__head h2 { max-width: none; }
+
+  .fracture__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+  }
+  .fracture__item {
+    padding: 2.2rem 2rem 2.2rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .fracture__item + .fracture__item { border-left: 1px solid var(--rule); padding-left: 2rem; }
+  .fracture__label {
+    display: block;
+    font-family: var(--display);
+    font-size: 1.35rem;
+    color: var(--plum-700);
+    margin-bottom: 0.9rem;
+  }
+  .fracture__item p { font-size: 0.98rem; color: var(--ink-soft); }
+
+  .fracture__verdict {
+    font-family: var(--display);
+    font-size: var(--step-3);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    max-width: 20ch;
+    margin: clamp(2.5rem, 5vw, 4rem) 0 0;
+  }
+  .fracture__verdict em { font-style: italic; color: var(--bronze-deep); }
+
+  /* ─── Method chapter ─── */
+  .method-chapter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -14%;
+    width: 58vw;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(107, 63, 160, 0.34), transparent 62%);
+    pointer-events: none;
+  }
+  .method-chapter .shell { position: relative; z-index: 1; }
+
+  .method-chapter__intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: end;
+    margin-bottom: clamp(3.5rem, 7vw, 6rem);
+  }
+  .method-chapter__intro h2 { max-width: none; }
+  .method-chapter__intro-body p:last-child { color: #a99cb5; font-size: 0.94rem; }
+
+  .method-chapter__wheel {
+    margin-top: clamp(4rem, 8vw, 7rem);
+    padding-top: clamp(3rem, 6vw, 5rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    display: grid;
+    justify-items: center;
+    gap: 2.5rem;
+  }
+  .method-chapter__wheel img {
+    width: min(520px, 100%);
+    border-radius: 16px;
+    background: var(--white);
+    padding: 1.5rem;
+  }
+
+  /* ─── Meet Rebecca ─── */
+  .meet__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: start;
+  }
+  .meet__portrait { margin: 0; position: sticky; top: 130px; }
+  .meet__portrait img {
+    border-radius: 12px 12px 999px 999px;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+  }
+
+  .meet__copy h2 { margin-bottom: 1.3rem; }
+
+  .meet__quote {
+    font-family: var(--display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    color: var(--plum-800);
+    margin: 2.4rem 0;
+    padding-left: 1.6rem;
+    border-left: 2px solid var(--bronze);
+    max-width: 28ch;
+  }
+  .meet__quote em { font-style: italic; color: var(--bronze-deep); }
+
+  .meet__where { margin: 2.4rem 0; }
+  .meet__where-label {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.7rem;
+  }
+  .meet__where-list {
+    font-family: var(--display);
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: none;
+  }
+
+  .meet__stats {
+    list-style: none;
+    margin: 0;
+    padding: 2rem 0 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1.6rem;
+  }
+  .meet__stats li { display: grid; gap: 0.35rem; }
+  .meet__stats strong {
+    font-family: var(--display);
+    font-size: 2.1rem;
+    font-weight: 400;
+    color: var(--plum-700);
+    line-height: 1;
+  }
+  .meet__stats span { font-size: 0.82rem; color: var(--ink-mute); line-height: 1.4; }
+
+  /* ─── Ways to work ─── */
+  .ways { background: var(--bone-deep); }
+  .ways__head { margin-bottom: clamp(2.5rem, 5vw, 4rem); max-width: 60ch; }
+  .ways__head h2 { margin-bottom: 1.2rem; }
+
+  .ways__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+  .way {
+    display: flex;
+    flex-direction: column;
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 4px 4px 4px 40px;
+    text-decoration: none;
+    overflow: hidden;
+    transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  .way:hover {
+    border-color: var(--bronze);
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px -28px rgba(32, 18, 48, 0.55);
+  }
+  .way__media { display: block; overflow: hidden; }
+  .way__media img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .way:hover .way__media img { transform: scale(1.04); }
+
+  .way__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.7rem 1.6rem 2rem;
+    flex: 1;
+  }
+  .way__kicker {
+    font-size: 0.63rem;
+    font-weight: 600;
+    letter-spacing: 0.19em;
+    text-transform: uppercase;
+    color: var(--bronze-deep);
+  }
+  .way h3 { font-size: 1.42rem; }
+  .way__text { font-size: 0.92rem; color: var(--ink-soft); line-height: 1.55; }
+  .way__who { font-size: 0.84rem; color: var(--ink-mute); line-height: 1.5; }
+  .way__more {
+    margin-top: auto;
+    padding-top: 0.9rem;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--plum-700);
+  }
+  .way__more::after { content: ' →'; }
+
+  /* ─── Responsive ─── */
+  @media (max-width: 900px) {
+    .hero__grid,
+    .method-chapter__intro,
+    .meet__grid { grid-template-columns: 1fr; }
+    .hero__portrait { order: -1; max-width: 380px; }
+    .hero__portrait::before { display: none; }
+    .meet__portrait { position: static; max-width: 420px; }
+    .fracture__item + .fracture__item { border-left: 0; padding-left: 0; }
+    .fracture__item { padding-right: 0; }
+  }
+</style>

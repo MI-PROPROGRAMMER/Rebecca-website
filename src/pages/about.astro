@@ -1,0 +1,288 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const northStar = [
+  {
+    label: 'Vision',
+    sub: 'The world we’re building',
+    text: 'A world where leaders use the opportunity of AI and technology to build people-first organisations, where strategy, culture and technology move as one, and human wisdom is amplified, not replaced, by machine intelligence.',
+  },
+  {
+    label: 'Purpose',
+    sub: 'Why we exist',
+    text: 'QuantumFusion® exists to bring Human Intelligence into how strategy, culture and technology operate together. For 20 years I’ve watched brilliant teams break themselves trying to deliver without the human touch. This method exists to end that pattern, by teaching leaders to fuse ancient wisdom, neuroscience, ikigai, natural systems thinking, lean rituals and good governance into the way they lead, decide and operate every day.',
+  },
+  {
+    label: 'Mission',
+    sub: 'What we do',
+    text: 'To equip CEOs, founders and senior leaders with QuantumFusion®, a practical, AI-aware method that unifies strategy, culture and technology into a single operating flow.',
+  },
+];
+
+const influences = [
+  'Ancient wisdom',
+  'Neuroscience',
+  'Ikigai',
+  'Natural systems thinking',
+  'Lean rituals',
+  'Good governance',
+  'Conscious leadership',
+];
+---
+
+<Base
+  title="About Rebecca Klaassen — SNR Solutions ByDesign®"
+  description="Rebecca Klaassen is a Human-to-AI Transformation Partner and the creator of QuantumFusion®, a practical method that brings Human Intelligence into how strategy, culture and technology operate together."
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <span class="eyebrow">About</span>
+        <h1>I’m Rebecca, and I build the <em>connective tissue</em>.</h1>
+        <p class="lede">
+          Human-to-AI Transformation Partner and creator of <span class="qf">QuantumFusion<sup>®</sup></span>.
+          For over 20 years I’ve led programs and transformation inside organisations where the
+          strategy was clear, the technology was loud, and the people in the middle were quietly
+          breaking. <span class="qf">QuantumFusion<sup>®</sup></span> is the method I built to end
+          that pattern.
+        </p>
+      </div>
+      <figure class="page-hero__portrait">
+        <img src="/images/rebecca-hero.jpg" alt="Rebecca Klaassen" width="900" height="1200" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─────────────  The Origin  ───────────── -->
+  <section class="section origin" id="origin">
+    <div class="shell origin__grid">
+      <div class="origin__aside">
+        <span class="eyebrow">The origin</span>
+        <h2>Why I built <span class="qf">QuantumFusion<sup>®</sup></span></h2>
+      </div>
+
+      <div class="prose reveal">
+        <p>
+          Since 2007, I’ve sat in the rooms where transformation gets decided and then watched
+          what happens when it gets delivered. Twenty years of programs, change initiatives,
+          technology rollouts and culture work across enterprise. Twenty years of watching the
+          same pattern repeat.
+        </p>
+        <p>
+          Strategy lives on one wall. Culture lives on another. Technology gets bolted on top.
+          And the humans in the middle, the ones who are supposed to make all of it work, are
+          exhausted, fragmented and quietly burning out.
+        </p>
+        <p>
+          I learned this the hard way myself, on warehouse floors and in boardrooms across APAC,
+          at Volvo Group, Wesfarmers, Microsoft and Commonwealth Superannuation Corporation.
+          The governance held. The room didn’t. Because the human connection wasn’t there, in my
+          team, or in myself.
+        </p>
+
+        <blockquote class="pull">
+          Teams break themselves trying to deliver without the human touch. Brilliant people stop
+          tapping into their wisdom because the system doesn’t have room for it.
+        </blockquote>
+
+        <p>
+          I built <span class="qf">QuantumFusion<sup>®</sup></span> because I refused to keep
+          accepting that as the cost of progress, especially now that AI is in the room. The
+          opportunity in front of us is not to automate humans out of leadership. It’s to bring
+          Human Intelligence into how strategy, culture and technology operate together, and to
+          design organisations that actually work for the people running them.
+        </p>
+        <p>
+          Most of what’s being sold as AI transformation right now is last decade’s leadership and
+          culture playbook, with an AI module bolted on top. That doesn’t fail because the AI is
+          bad. It fails because the underlying system was never redesigned to move as one.
+        </p>
+        <p>
+          <span class="qf">QuantumFusion<sup>®</sup></span> is a practical method that connects
+          strategy, culture and technology with a focus on AI, and brings the whole operation into
+          a single operating flow. No more silos. No more burnout disguised as commitment. Just
+          aligned humans, intelligent technology, and a way of leading that scales.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  North Star  ───────────── -->
+  <section class="chapter-dark section north" id="north-star">
+    <div class="shell">
+      <div class="sec-head reveal">
+        <span class="eyebrow eyebrow--light">North Star</span>
+        <h2>Vision, purpose and mission</h2>
+        <p class="lede">The why behind the work, and the horizon we’re building toward.</p>
+      </div>
+
+      <div class="north__grid">
+        {northStar.map((n) => (
+          <article class="card reveal north__item">
+            <span class="north__label">{n.label}</span>
+            <h3>{n.sub}</h3>
+            <p>{n.text}</p>
+          </article>
+        ))}
+      </div>
+
+      <blockquote class="pull north__quote reveal">
+        By 2032, our mission is to have shaped a generation of leaders who prove that aligned
+        humans plus intelligent technology <em>is the operating model of the future.</em>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ─────────────  The Method  ───────────── -->
+  <section class="section method" id="method">
+    <div class="shell method__grid">
+      <div class="method__copy reveal">
+        <span class="eyebrow">The method</span>
+        <h2><span class="qf">QuantumFusion<sup>®</sup></span></h2>
+        <p class="lede">
+          Not another change framework. A practical method, built on the fusion of seven
+          influences and operationalised through five components.
+        </p>
+
+        <span class="method__sublabel">The seven influences</span>
+        <ul class="method__influences">
+          {influences.map((i) => <li>{i}</li>)}
+        </ul>
+
+        <p class="method__note">
+          Backed by the 5th Revolution Research Programme’s independent study of 1,300 real
+          cases of AI adoption.
+        </p>
+
+        <a class="btn btn--solid" href="/services">See how we work together</a>
+      </div>
+
+      <figure class="method__figure reveal">
+        <img
+          src="/images/quantumfusion-wheel.png"
+          alt="The QuantumFusion method wheel: Activate Energy, Align Direction, Create Coherence, Measure Outcomes and Adapt Feedback, ringed by strategy, prioritisation, execution and continuous improvement."
+          width="949" height="1024" loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <!-- ─────────────  The Work  ───────────── -->
+  <section class="section work" id="who">
+    <div class="shell work__grid">
+      <figure class="work__portrait reveal">
+        <img src="/images/rebecca-meet.jpg" alt="Rebecca Klaassen" width="900" height="1100" loading="lazy" />
+      </figure>
+
+      <div class="reveal">
+        <span class="eyebrow">The work</span>
+        <h2>Who I work with</h2>
+        <p class="lede">
+          CEOs, Founders and CPOs of people-first organisations navigating the Human-to-AI shift,
+          from ambitious SMEs through to enterprise.
+        </p>
+        <p>
+          You already believe your people matter. You’ve spent money on an AI pilot that hasn’t
+          delivered the return you were promised. Your people are scared, resistant, or quietly
+          checked out. And underneath it all, there’s a fear you’d never say out loud in the
+          boardroom: that you’ll win the quarter and lose the soul of the company you spent years
+          building.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  .origin__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.55fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 5rem);
+    align-items: start;
+  }
+  .origin__aside { position: sticky; top: 130px; }
+  .origin__aside h2 { max-width: 14ch; }
+
+  .north__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.4rem;
+  }
+  .north__item h3 { font-size: var(--step-1); margin-bottom: 0.9rem; }
+  .north__item p { font-size: 0.94rem; }
+  .north__label {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-bottom: 0.9rem;
+  }
+  .north__quote { margin-top: clamp(2.5rem, 5vw, 4rem); max-width: 34ch; }
+
+  .method { background: var(--bone-deep); }
+  .method__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .method__copy h2 { margin-bottom: 1.2rem; }
+  .method__sublabel {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: 2.2rem 0 1rem;
+  }
+  .method__influences {
+    list-style: none;
+    margin: 0 0 2rem;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+  .method__influences li {
+    font-size: 0.82rem;
+    padding: 0.45em 1em;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--bone);
+    color: var(--ink-soft);
+  }
+  .method__note { font-size: 0.9rem; color: var(--ink-mute); margin-bottom: 2rem; }
+  .method__figure { margin: 0; }
+  .method__figure img {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 1.6rem;
+    border: 1px solid var(--rule);
+  }
+
+  .work__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 5rem);
+    align-items: center;
+  }
+  .work__portrait { margin: 0; }
+  .work__portrait img {
+    border-radius: 12px 12px 999px 999px;
+    object-fit: cover;
+    aspect-ratio: 4 / 5;
+  }
+  .work h2 { margin-bottom: 1.2rem; }
+
+  @media (max-width: 900px) {
+    .origin__grid,
+    .method__grid,
+    .work__grid { grid-template-columns: 1fr; }
+    .origin__aside { position: static; }
+    .work__portrait { max-width: 380px; }
+  }
+</style>

@@ -1,0 +1,310 @@
+/* ============================================================
+   SNR Solutions ByDesign — design tokens
+   Palette derived from the QuantumFusion® wheel: plum, bronze,
+   graphite, bone. Bright gold (#fcaf3b) is an accent only.
+   ============================================================ */
+
+:root {
+  /* Surface */
+  --bone:        #f6f3ef;
+  --bone-deep:   #ece7e0;
+  --white:       #ffffff;
+
+  /* Ink */
+  --ink:         #17131c;
+  --ink-soft:    #2b2b2b;
+  --ink-mute:    #6f6875;
+  --rule:        #ddd6cd;
+
+  /* Plum — the dark chapters */
+  --plum-900:    #201230;
+  --plum-800:    #2e1b44;
+  --plum-700:    #452763;
+  --plum-500:    #6b3fa0;
+  --plum-300:    #a883d4;
+
+  /* Bronze / gold */
+  --bronze:      #b08d4f;
+  --bronze-deep: #8d6f3c;
+  --gold:        #fcaf3b;
+
+  /* Type */
+  --display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+  --sans:    'Instrument Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Scale */
+  --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
+  --step-0:  clamp(1rem, 0.96rem + 0.2vw, 1.12rem);
+  --step-1:  clamp(1.2rem, 1.1rem + 0.5vw, 1.45rem);
+  --step-2:  clamp(1.5rem, 1.3rem + 1vw, 2.1rem);
+  --step-3:  clamp(2rem, 1.6rem + 2vw, 3.1rem);
+  --step-4:  clamp(2.6rem, 1.9rem + 3.4vw, 4.6rem);
+
+  /* Rhythm */
+  --gutter:  clamp(1.25rem, 4vw, 3rem);
+  --section: clamp(4.5rem, 9vw, 9rem);
+  --measure: 64ch;
+  --shell:   1240px;
+}
+
+/* ---------- Reset-ish ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--bone);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: var(--step-0);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--plum-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- Type ---------- */
+h1, h2, h3, h4 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.08;
+  letter-spacing: -0.018em;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 { font-size: var(--step-4); }
+h2 { font-size: var(--step-3); }
+h3 { font-size: var(--step-2); }
+p  { margin: 0 0 1.1em; max-width: var(--measure); text-wrap: pretty; }
+p:last-child { margin-bottom: 0; }
+
+.eyebrow {
+  font-family: var(--sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-deep);
+  margin: 0 0 1.4rem;
+  display: block;
+}
+.eyebrow--light { color: var(--bronze); }
+
+.lede {
+  font-size: var(--step-1);
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* Registered-mark lockup for QuantumFusion® */
+.qf { font-variant-ligatures: none; white-space: nowrap; }
+.qf sup { font-size: 0.55em; vertical-align: super; letter-spacing: 0; }
+
+/* ---------- Shell ---------- */
+.shell {
+  width: 100%;
+  max-width: var(--shell);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { padding-block: var(--section); }
+
+/* Dark chapter */
+.chapter-dark {
+  background: var(--plum-900);
+  color: var(--bone);
+  position: relative;
+  overflow-x: clip;
+}
+.chapter-dark h2, .chapter-dark h3 { color: var(--bone); }
+.chapter-dark p { color: #c9bfd2; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 1.05em 1.9em;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease,
+              border-color 0.25s ease, transform 0.25s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+
+.btn--solid  { background: var(--plum-700); color: var(--bone); }
+.btn--solid:hover { background: var(--plum-800); }
+
+.btn--ghost  { border-color: var(--ink); color: var(--ink); }
+.btn--ghost:hover { background: var(--ink); color: var(--bone); }
+
+.btn--gold   { background: var(--bronze); color: var(--plum-900); }
+.btn--gold:hover { background: var(--gold); }
+
+.btn--ghost-light { border-color: rgba(246,243,239,0.45); color: var(--bone); }
+.btn--ghost-light:hover { background: var(--bone); color: var(--plum-900); border-color: var(--bone); }
+
+/* ---------- Arc rule: the wheel motif, flattened ---------- */
+.arc-rule {
+  width: 100%;
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg,
+    transparent, var(--rule) 12%, var(--rule) 88%, transparent);
+  margin: 0;
+}
+
+/* ---------- Reveal on scroll ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.22,0.61,0.36,1),
+              transform 0.7s cubic-bezier(0.22,0.61,0.36,1);
+}
+.reveal.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--plum-900);
+  color: var(--bone);
+  padding: 0.9rem 1.4rem;
+  z-index: 200;
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+.skip-link:focus { left: 0; }
+
+/* ============================================================
+   Shared page furniture — used by about / services /
+   resource-centre / contact. Home keeps its own scoped styles.
+   ============================================================ */
+
+.page-hero { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4.5rem); }
+.page-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.7fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.page-hero__grid--wide { grid-template-columns: minmax(0, 1fr); }
+.page-hero h1 { margin-bottom: 1.5rem; }
+.page-hero h1 em { font-style: italic; font-weight: 300; color: var(--plum-700); }
+.page-hero__portrait { margin: 0; }
+.page-hero__portrait img {
+  border-radius: 999px 999px 12px 12px;
+  object-fit: cover;
+  aspect-ratio: 3 / 4;
+}
+
+/* Narrow reading column for long-form narrative */
+.prose { max-width: 68ch; }
+.prose p + h3 { margin-top: 2.6rem; }
+.prose h3 { margin-bottom: 0.9rem; }
+
+.pull {
+  font-family: var(--display);
+  font-size: var(--step-2);
+  line-height: 1.25;
+  color: var(--plum-800);
+  border-left: 2px solid var(--bronze);
+  padding-left: 1.6rem;
+  margin: 2.6rem 0;
+  max-width: 30ch;
+}
+.pull em { font-style: italic; color: var(--bronze-deep); }
+.chapter-dark .pull { color: var(--bone); border-left-color: var(--bronze); }
+.chapter-dark .pull em { color: var(--gold); }
+
+/* Section heading block */
+.sec-head { margin-bottom: clamp(2.2rem, 5vw, 3.5rem); max-width: 62ch; }
+.sec-head h2 { margin-bottom: 1.1rem; }
+
+/* Generic bordered card */
+.card {
+  background: var(--bone);
+  border: 1px solid var(--rule);
+  border-radius: 4px 4px 4px 40px;
+  padding: 1.9rem 1.7rem 2.1rem;
+}
+.chapter-dark .card {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Numbered / labelled list used for programme structure and steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.2rem; }
+.step {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 1.4rem;
+  padding: 1.7rem 0;
+  border-top: 1px solid var(--rule);
+}
+.chapter-dark .step { border-top-color: rgba(255, 255, 255, 0.14); }
+.step__marker {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--bronze-deep);
+  padding-top: 0.45rem;
+  min-width: 7.5rem;
+}
+.chapter-dark .step__marker { color: var(--bronze); }
+.step h3 { font-size: var(--step-1); margin-bottom: 0.6rem; }
+.step p { font-size: 0.95rem; }
+
+.evidence {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink-mute);
+  border-left: 1px solid rgba(176, 141, 79, 0.55);
+  padding-left: 1.2rem;
+  margin-top: 1.1rem;
+  max-width: 60ch;
+}
+.chapter-dark .evidence { color: #a99cb5; }
+.evidence span {
+  display: block;
+  font-size: 0.64rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bronze-deep);
+  margin-bottom: 0.45rem;
+}
+.chapter-dark .evidence span { color: var(--bronze); }
+
+@media (max-width: 900px) {
+  .page-hero__grid { grid-template-columns: 1fr; }
+  .page-hero__portrait { order: -1; max-width: 360px; }
+  .step { grid-template-columns: 1fr; gap: 0.6rem; }
+  .step__marker { padding-top: 0; }
+}

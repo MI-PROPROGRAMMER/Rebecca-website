@@ -1,0 +1,207 @@
+---
+// Signature element: the five QuantumFusion® components as a segmented ring.
+// The order is load-bearing — Rebecca's own copy says the sequence matters as
+// much as the levers — so the numbering encodes real information, and the ring
+// advances as the reader moves through it.
+const principles = [
+  {
+    n: '01',
+    name: 'Activate Energy',
+    lead: 'Regulated nervous systems. Genuine willingness, not just compliance.',
+    body: 'The precondition everything else depends on.',
+    evidence:
+      'Where legitimacy holds early, roughly one in three organisations reach genuine uplift. Where it slips, even briefly, the research found none.',
+  },
+  {
+    n: '02',
+    name: 'Align Direction',
+    lead: 'Strategy that\u2019s co-authored, not cascaded.',
+    body: 'Lives in every team’s daily decisions.',
+    evidence:
+      'Real co-authorship before deployment shows up nearly four times as often in organisations that stay ahead of the curve.',
+  },
+  {
+    n: '03',
+    name: 'Create Coherence',
+    lead: 'Trust-based collaboration. High level capability.',
+    body:
+      'The connective tissue between people, process and technology, including where AI actually belongs.',
+    evidence:
+      'Governance written before the technology switches on is the single strongest pattern in the research, three times as common in organisations that thrive.',
+  },
+  {
+    n: '04',
+    name: 'Measure Outcomes',
+    lead: 'Value and human coherence measured alongside delivery.',
+    body: 'Clear signals, not noise.',
+    evidence:
+      'Legitimacy is the strongest early predictor in the entire study, ahead of every other measured variable.',
+  },
+  {
+    n: '05',
+    name: 'Adapt Feedback',
+    lead: 'A loop built into the rhythm of the work,',
+    body: 'not a review scheduled after something’s already gone wrong.',
+    evidence:
+      'Treating people as co-authors of change, not friction, is what actually keeps trust and capability intact through the transition.',
+  },
+];
+
+const C = 565.4867;          // circumference at r=90
+const SEG = C / 5;           // 113.0973
+const DASH = SEG - 8;        // 8-unit gap between segments
+---
+<div class="method">
+  <div class="method__ring" data-ring>
+    <svg viewBox="0 0 200 200" role="img" aria-label="The five components of the QuantumFusion method">
+      <g transform="rotate(-90 100 100)" fill="none" stroke-linecap="butt">
+        {principles.map((_, i) => (
+          <circle
+            class="method__seg"
+            data-seg={i}
+            cx="100" cy="100" r="90"
+            stroke-width="9"
+            stroke-dasharray={`${DASH} ${C - DASH}`}
+            stroke-dashoffset={-(i * SEG)}
+          />
+        ))}
+      </g>
+      <text class="method__num" x="100" y="94" text-anchor="middle" data-ring-num>01</text>
+      <text class="method__lbl" x="100" y="118" text-anchor="middle" data-ring-lbl>Activate Energy</text>
+    </svg>
+  </div>
+
+  <ol class="method__list">
+    {principles.map((p, i) => (
+      <li class="principle reveal" data-principle={i}>
+        <div class="principle__head">
+          <span class="principle__n">{p.n}</span>
+          <h3>{p.name}</h3>
+        </div>
+        <p class="principle__lead">{p.lead} {p.body}</p>
+        <p class="principle__evidence">
+          <span>Evidence suggests</span>
+          {p.evidence}
+        </p>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .method {
+    display: grid;
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: start;
+  }
+
+  .method__ring {
+    position: sticky;
+    top: 140px;
+    justify-self: center;
+  }
+  .method__ring svg { width: min(320px, 70vw); height: auto; overflow: visible; }
+
+  .method__seg {
+    stroke: rgba(255, 255, 255, 0.13);
+    transition: stroke 0.55s ease, stroke-width 0.55s ease;
+  }
+  .method__seg[data-done] { stroke: var(--bronze-deep); }
+  .method__seg[data-active] { stroke: var(--gold); stroke-width: 13; }
+
+  .method__num {
+    font-family: var(--display);
+    font-size: 2.6rem;
+    fill: var(--bone);
+  }
+  .method__lbl {
+    font-family: var(--sans);
+    font-size: 0.62rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    fill: var(--bronze);
+  }
+
+  .method__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+
+  .principle { scroll-margin-top: 140px; }
+  .principle__head {
+    display: flex;
+    align-items: baseline;
+    gap: 1.1rem;
+    margin-bottom: 1.1rem;
+  }
+  .principle__n {
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--bronze);
+    padding-top: 0.35rem;
+  }
+  .principle h3 { font-size: var(--step-2); }
+
+  .principle__lead {
+    font-size: var(--step-1);
+    line-height: 1.45;
+    color: #d6cddd;
+    font-family: var(--display);
+    font-weight: 300;
+  }
+
+  .principle__evidence {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #a99cb5;
+    border-left: 1px solid rgba(176, 141, 79, 0.5);
+    padding-left: 1.3rem;
+    margin-top: 1.4rem;
+  }
+  .principle__evidence span {
+    display: block;
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bronze);
+    margin-bottom: 0.5rem;
+  }
+
+  @media (max-width: 880px) {
+    .method { grid-template-columns: 1fr; }
+    .method__ring { position: static; margin-bottom: 1rem; }
+  }
+</style>
+
+<script>
+  const names = ['Activate Energy', 'Align Direction', 'Create Coherence', 'Measure Outcomes', 'Adapt Feedback'];
+  const segs = document.querySelectorAll('[data-seg]');
+  const numEl = document.querySelector('[data-ring-num]');
+  const lblEl = document.querySelector('[data-ring-lbl]');
+
+  const setActive = (idx) => {
+    segs.forEach((s, i) => {
+      s.toggleAttribute('data-active', i === idx);
+      s.toggleAttribute('data-done', i < idx);
+    });
+    if (numEl) numEl.textContent = String(idx + 1).padStart(2, '0');
+    if (lblEl) lblEl.textContent = names[idx];
+  };
+
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) setActive(Number(e.target.dataset.principle));
+      }
+    },
+    { rootMargin: '-45% 0px -45% 0px' }
+  );
+  document.querySelectorAll('[data-principle]').forEach((el) => io.observe(el));
+  setActive(0);
+</script>

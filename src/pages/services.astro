@@ -1,0 +1,648 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+
+const index = [
+  {
+    id: 'essentials-training',
+    kicker: '3-day signature programme',
+    name: 'Essentials Training',
+    line: 'A three-day foundation in the five principles, spaced across six weeks.',
+  },
+  {
+    id: 'leadership-sounding-board',
+    kicker: 'Three private spots',
+    name: 'Leadership Sounding Board',
+    line: 'Six private one-to-one sessions for chief-level leaders.',
+  },
+  {
+    id: 'leadership-immersion',
+    kicker: 'Onsite team engagement',
+    name: 'Leadership Immersion',
+    line: 'Formal, onsite coaching for leadership teams.',
+  },
+  {
+    id: 'keynote-speaking',
+    kicker: 'For events',
+    name: 'Keynote Speaking',
+    line: 'Future-focused keynotes on the Human-to-AI shift.',
+  },
+];
+
+const programme = [
+  {
+    marker: 'Day one',
+    name: 'Energy and Direction',
+    text: 'Purpose, meaning and willingness, and how to turn that willingness into shared, co-authored direction.',
+    gap: 'Two weeks. Applied in your own organisation.',
+  },
+  {
+    marker: 'Day two',
+    name: 'Create Coherence',
+    text: 'The human core of the programme. Communication, self-awareness and the internal practices that make staying human possible under pressure, including where governance, work redesign and AI integration actually belong.',
+    gap: 'Two weeks. Applied in your own organisation.',
+  },
+  {
+    marker: 'Day three',
+    name: 'Outcomes and Feedback',
+    text: 'Measuring what actually matters, building the loop that keeps the system alive, and bringing all five principles together as one operating flow.',
+    gap: 'Two weeks. Applied in your own organisation.',
+  },
+  {
+    marker: 'Follow-up',
+    name: 'Integration',
+    text: 'Not new content. This is where the real learning consolidates, built entirely around what you tried, what worked, and what didn’t.',
+    gap: null,
+  },
+];
+
+const soundingWork = [
+  {
+    n: '01',
+    text: 'Will your strategy survive contact with your people? We find out before you spend budget.',
+    evidence:
+      'Organisations that bring people in before deployment, not after, show this pattern nearly four times as often among those that stay ahead of the curve.',
+  },
+  {
+    n: '02',
+    text: 'Where did the pilot stall for human reasons, and what can still be saved?',
+    evidence:
+      'Legitimacy is the single strongest early predictor in the entire study. When it slips, even briefly, the research found no exceptions, not one case recovered.',
+  },
+  {
+    n: '03',
+    text: 'Trust, culture, training, adoption. The right levers, pulled in the right order.',
+    evidence:
+      'This is the exact sequence the research identifies — mutuality, culture, capability, integration — and the order matters as much as the levers themselves.',
+  },
+  {
+    n: '04',
+    text: 'Sharper decisions under pressure, because we’re listening to what your people are actually telling you.',
+    evidence:
+      'The organisations that treated their people as co-authors of change, not friction to manage, were the ones that kept trust and capability intact through the transition.',
+  },
+];
+
+const immersion = [
+  {
+    marker: 'Diagnosis',
+    name: 'See where it actually leaks',
+    text: 'An onsite review and observation cycle to identify where energy, value, trust and performance are actually leaking across the system, before a single training session is designed.',
+  },
+  {
+    marker: 'Capability',
+    name: 'Build the skill in the room',
+    text: 'Onsite training and coaching that builds the actual skill in the room — conscious leadership, communication, co-authorship, human judgment, decision-making under pressure.',
+  },
+  {
+    marker: 'Integration',
+    name: 'Make it survive your leaving',
+    text: 'Embedding what’s been built into how the business actually runs — governance, human intelligence, rituals, daily decisions, feedback loops — so it survives once we’ve left the room.',
+  },
+];
+
+const keynoteOutcomes = [
+  'Name the uncomfortable truth most leaders in the room are already sensing but haven’t said out loud.',
+  'Ground big ideas in real evidence, drawing on current research and twenty years of lived experience.',
+  'Give the audience specific, practical places to look for change starting Monday morning.',
+  'Leave the room with one genuine question to sit with, not just a framework to forget.',
+];
+---
+
+<Base
+  title="Training and Coaching — SNR Solutions ByDesign®"
+  description="Expert-led training and coaching through QuantumFusion®: Essentials Training, the Leadership Sounding Board, Leadership Immersion and keynote speaking."
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid page-hero__grid--wide">
+      <div>
+        <span class="eyebrow">Training and coaching</span>
+        <h1>Your choice of <em>expert-led</em> training and coaching</h1>
+        <p class="lede">
+          Offering tiered comprehensive solutions designed to add value to your business.
+          Whether you require full spectrum support or targeted training in a specific area,
+          <span class="qf">SNR Solutions ByDesign<sup>®</sup></span> is dedicated to your needs.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Index  ───────────── -->
+  <section class="idx">
+    <div class="shell">
+      <ol class="idx__list">
+        {index.map((s, i) => (
+          <li class="idx__item reveal">
+            <a href={`#${s.id}`}>
+              <span class="idx__n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="idx__body">
+                <span class="idx__kicker">{s.kicker}</span>
+                <span class="idx__name">{s.name}</span>
+                <span class="idx__line">{s.line}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ─────────────  Essentials Training  ───────────── -->
+  <section class="section svc" id="essentials-training">
+    <div class="shell">
+      <div class="svc__head">
+        <figure class="svc__media svc__media--right reveal">
+          <img src="/images/svc-essentials.jpg" alt="" width="1024" height="683" loading="lazy" />
+        </figure>
+        <div class="svc__intro reveal">
+          <span class="eyebrow">3-day signature programme</span>
+          <h2>Essentials Training</h2>
+          <p class="lede">Three days. Six weeks. Real change.</p>
+          <p>
+            This isn’t a workshop you attend and forget. It’s a structured journey through the
+            five <span class="qf">QuantumFusion<sup>®</sup></span> principles, with real
+            application between sessions, so what you learn is tested in your own organisation
+            before you ever leave the programme.
+          </p>
+          <a class="btn btn--solid" href="/contact">Enquire about Essentials</a>
+        </div>
+      </div>
+
+      <div class="svc__split reveal">
+        <div>
+          <span class="eyebrow">What makes this different</span>
+          <h3>Built on trust and human intelligence, not another framework</h3>
+        </div>
+        <div class="prose">
+          <p>
+            Every session opens with a real story from nature — a candle, a migration, a school of
+            fish, soil and yield, a forest — because the same principles that hold a living system
+            together hold an organisation together. Trust and Human Intelligence run underneath
+            everything you’ll learn, not as a topic, but as the precondition for the other five.
+          </p>
+          <p class="svc__who">
+            Ideal for executives, senior leaders or emerging leaders seeking immediate insights.
+          </p>
+        </div>
+      </div>
+
+      <div class="svc__structure reveal">
+        <span class="eyebrow">The programme structure</span>
+        <h3>How it works</h3>
+        <ol class="steps">
+          {programme.map((d) => (
+            <li class="step">
+              <span class="step__marker">{d.marker}</span>
+              <div>
+                <h3>{d.name}</h3>
+                <p>{d.text}</p>
+                {d.gap && <p class="svc__gap">{d.gap}</p>}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Leadership Sounding Board  ───────────── -->
+  <section class="chapter-dark section svc svc--dark" id="leadership-sounding-board">
+    <div class="shell">
+      <div class="svc__head">
+        <figure class="svc__media reveal">
+          <img src="/images/svc-sounding-board.jpg" alt="" width="819" height="1024" loading="lazy" />
+        </figure>
+        <div class="svc__intro reveal">
+          <span class="eyebrow eyebrow--light">Three private spots</span>
+          <h2>Leadership Sounding Board</h2>
+          <p class="lede">
+            A strategic sounding board for the AI decisions you can’t talk through anywhere else.
+          </p>
+          <p>
+            If you are leading through AI disruption, you do not need more noise, more theory, or
+            another transformation plan. You need a sounding board to help you unpack your
+            thinking, test strategy, pull the right human levers, and move into the 5th revolution
+            with more clarity and confidence.
+          </p>
+          <a class="btn btn--gold" href="/contact">Enquire about the sounding board</a>
+        </div>
+      </div>
+
+      <div class="svc__split reveal">
+        <div>
+          <span class="eyebrow eyebrow--light">What I’m seeing</span>
+          <h3>The board wants AI transformation, and they wanted it yesterday.</h3>
+        </div>
+        <div class="prose">
+          <p>
+            A pilot has already been run and quietly hasn’t delivered. The money is spent and the
+            return is hard to point to. People are anxious, some are resistant, and nobody’s
+            saying that part out loud in the exec meeting.
+          </p>
+          <p>
+            And underneath all of it, something more personal. Your reputation is attached to this.
+            So is the organisation’s social licence. And the economic impact of getting it wrong is
+            still genuinely unknown, which makes every decision feel heavier than it should.
+          </p>
+          <p>That’s a lot to carry, and most leaders are carrying it without anywhere to think properly.</p>
+        </div>
+      </div>
+
+      <blockquote class="pull svc__pull reveal">
+        I can see the problem clearly. <em>I just don’t know where to start.</em>
+      </blockquote>
+
+      <div class="svc__split reveal">
+        <div>
+          <span class="eyebrow eyebrow--light">What this is</span>
+          <h3>Not a roadmap. Not another transformation plan.</h3>
+        </div>
+        <div class="prose">
+          <p>
+            A private sounding board for the live decisions in front of you, so you stop paying for
+            AI that isn’t landing and start getting a return on it.
+          </p>
+          <p>
+            Sometimes a client books a session and genuinely doesn’t know what it’s about yet. They
+            just need to think out loud with someone who understands both the technology and the
+            humans it’s about to affect. That’s most of the work, and it’s usually where the real
+            answer shows up.
+          </p>
+        </div>
+      </div>
+
+      <div class="svc__structure reveal">
+        <span class="eyebrow eyebrow--light">How it works</span>
+        <h3>Six private sessions, plus voice support between them</h3>
+        <p class="svc__standfirst">
+          Because real decisions rarely wait for the next scheduled call. We work on whatever is
+          actually in front of you:
+        </p>
+        <ol class="steps">
+          {soundingWork.map((w) => (
+            <li class="step">
+              <span class="step__marker">{w.n}</span>
+              <div>
+                <p class="svc__q">{w.text}</p>
+                <p class="evidence"><span>Evidence</span>{w.evidence}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="svc__note">
+          There is no fixed curriculum, because your situation is not fixed. The shape of the work
+          comes from what the diagnosis says you need.
+        </p>
+      </div>
+
+      <div class="svc__pair reveal">
+        <article class="card">
+          <span class="eyebrow eyebrow--light">Why only three</span>
+          <p>
+            I keep seeing the same thing on the other side of these conversations: overwhelm,
+            exposure, and genuinely capable leaders quietly losing confidence. That’s why I’ve made
+            three spots available, to work with people properly, not partially.
+          </p>
+          <p><strong>Three, because that is what I can do at this depth.</strong></p>
+        </article>
+
+        <article class="card svc__price">
+          <span class="eyebrow eyebrow--light">Investment</span>
+          <p class="svc__figure">$5,000</p>
+          <p class="svc__figure-sub">for six private sessions</p>
+          <ul class="svc__includes">
+            <li>Voice support between sessions</li>
+            <li>Mini diagnosis survey</li>
+          </ul>
+          <p class="svc__fine">This is the introductory rate for these first three spots.</p>
+        </article>
+      </div>
+
+      <div class="svc__split reveal">
+        <div>
+          <span class="eyebrow eyebrow--light">Who am I</span>
+          <h3>Twenty years inside transformation.</h3>
+        </div>
+        <div class="prose">
+          <p>
+            Before we shape anything in your business, we start with you, because whatever you’re
+            carrying into that room, the technology amplifies it too.
+          </p>
+          <p>
+            I spent years leading a team of internal consultants across APAC, learning to genuinely
+            hear every worldview in the room, not just the loudest one, and how much changes once
+            people feel safe enough to say what’s actually true.
+          </p>
+          <p>
+            That’s shaped how I coach now. Peeling back the ego onion, layer by layer, until we’re
+            working with what’s actually driving the behaviour, not just the story on top of it.
+            Real neuroscience — how the nervous system responds under pressure, how old patterns of
+            thinking genuinely get rewired, not just talked about.
+          </p>
+          <blockquote class="pull">
+            So by the time we’re shaping the business, we’re doing it with a version of you that’s
+            <em>actually thinking clearly, not reacting.</em>
+          </blockquote>
+          <p>
+            Tell me what you’re navigating. If it’s a fit, we’ll book a conversation. If it’s not,
+            I’ll tell you that too.
+          </p>
+          <a class="btn btn--ghost-light" href="/contact">Book a discovery call</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Leadership Immersion  ───────────── -->
+  <section class="section svc" id="leadership-immersion">
+    <div class="shell">
+      <div class="svc__head">
+        <figure class="svc__media reveal">
+          <img src="/images/svc-immersion.jpg" alt="" width="1024" height="683" loading="lazy" />
+        </figure>
+        <div class="svc__intro reveal">
+          <span class="eyebrow">Onsite team engagement</span>
+          <h2>Leadership Immersion</h2>
+          <p class="lede">
+            Formal, onsite coaching for leadership teams, delivered through the lens of
+            <span class="qf">QuantumFusion<sup>®</sup></span>.
+          </p>
+          <p>
+            Your leadership team, working together, onsite, through the full method. Not a
+            workshop. A structured engagement that identifies where energy, value and trust are
+            actually leaking across your operating model, then builds the capability to fix it.
+            This is where governance, culture and technology get redesigned together, with the
+            people who have to live inside the result.
+          </p>
+          <a class="btn btn--solid" href="/contact">Enquire about Immersion</a>
+        </div>
+      </div>
+
+      <aside class="svc__aside reveal">
+        This is a team engagement, not an individual one. If you’re one leader looking for a
+        private, one-to-one sounding board, the
+        <a href="#leadership-sounding-board">Leadership Sounding Board</a> is built for that instead.
+      </aside>
+
+      <div class="svc__structure reveal">
+        <span class="eyebrow">How it works</span>
+        <h3>Three movements, delivered onsite</h3>
+        <p class="svc__standfirst">
+          Delivered through hands-on sessions that embed the five principles into how your team
+          actually works, not just what they discuss in a room.
+        </p>
+        <ol class="steps">
+          {immersion.map((m) => (
+            <li class="step">
+              <span class="step__marker">{m.marker}</span>
+              <div>
+                <h3>{m.name}</h3>
+                <p>{m.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p class="svc__note">
+          If your team needs to move together, not just agree in a room and drift apart once
+          everyone’s back at their desks, this is built for you.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─────────────  Keynote Speaking  ───────────── -->
+  <section class="chapter-dark section svc svc--dark" id="keynote-speaking">
+    <div class="shell">
+      <div class="svc__head">
+        <figure class="svc__media reveal">
+          <img src="/images/svc-keynote.jpg" alt="" width="732" height="1024" loading="lazy" />
+        </figure>
+        <div class="svc__intro reveal">
+          <span class="eyebrow eyebrow--light">For events</span>
+          <h2>Keynote Speaking</h2>
+          <p class="lede">
+            Most leaders have built a career on a very good answer to one question. This talk names
+            why that answer is about to stop working.
+          </p>
+          <p>
+            Invite Rebecca Klaassen, creator of <span class="qf">QuantumFusion<sup>®</sup></span>,
+            to speak on the 5th revolution, the shift from the AI revolution to the Human
+            Intelligence revolution, and what it actually takes to lead through it.
+          </p>
+          <a class="btn btn--gold" href="/contact">Enquire about a keynote</a>
+        </div>
+      </div>
+
+      <div class="svc__split reveal">
+        <div>
+          <span class="eyebrow eyebrow--light">What audiences get</span>
+          <h3>Real, specific stories. Not motivational theory.</h3>
+        </div>
+        <div>
+          <p>
+            With over 20 years of lived leadership and transformation experience across complex
+            delivery environments, each keynote is tailored to the audience and built to:
+          </p>
+          <ul class="svc__bullets">
+            {keynoteOutcomes.map((o) => <li>{o}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div class="svc__topic reveal">
+        <span class="eyebrow eyebrow--light">Recent topic</span>
+        <h3>The 5th Shift: How to Lead AI Transformation Without Breaking People, Trust or Delivery</h3>
+        <p>
+          Drawing on research from McKinsey and Matthew Byrne’s Fifth Revolution Research
+          Programme, this keynote makes the case that the 5th revolution isn’t really about AI.
+          It’s about whether leaders are aware enough, of their own patterns and their people’s,
+          to lead it well.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <ContactBlock heading="Let’s work together" />
+</Base>
+
+<style>
+  /* ─── Index ─── */
+  .idx { padding-bottom: clamp(2rem, 4vw, 3rem); }
+  .idx__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 0;
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+  .idx__item + .idx__item { border-left: 1px solid var(--rule); }
+  .idx__item a {
+    display: flex;
+    gap: 1rem;
+    padding: 1.6rem 1.4rem 1.8rem;
+    height: 100%;
+    text-decoration: none;
+    transition: background-color 0.25s ease;
+  }
+  .idx__item a:hover { background: var(--bone-deep); }
+  .idx__n {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: var(--bronze-deep);
+    padding-top: 0.3rem;
+  }
+  .idx__body { display: flex; flex-direction: column; gap: 0.35rem; }
+  .idx__kicker {
+    font-size: 0.6rem;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .idx__name { font-family: var(--display); font-size: 1.2rem; color: var(--ink); }
+  .idx__line { font-size: 0.85rem; color: var(--ink-mute); line-height: 1.45; }
+
+  /* ─── Service section shell ─── */
+  .svc { scroll-margin-top: 90px; }
+  .svc + .svc { border-top: 1px solid var(--rule); }
+  .svc--dark + .svc { border-top: 0; }
+
+  .svc__head {
+    display: grid;
+    grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+    margin-bottom: clamp(3rem, 6vw, 5rem);
+  }
+  .svc__media { margin: 0; }
+  .svc__media img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 4px 4px 4px 48px;
+  }
+  .svc__media--right img { object-position: 72% center; }
+  .svc__intro h2 { margin-bottom: 1rem; }
+  .svc__intro .lede { margin-bottom: 1.2rem; }
+  .svc__intro .btn { margin-top: 1.4rem; }
+
+  .svc__split {
+    display: grid;
+    grid-template-columns: minmax(0, 0.6fr) minmax(0, 1fr);
+    gap: clamp(1.8rem, 5vw, 4.5rem);
+    align-items: start;
+    padding-block: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+  .svc--dark .svc__split { border-top-color: rgba(255, 255, 255, 0.14); }
+  .svc__split h3 { max-width: 20ch; }
+  .svc__who { font-size: 0.9rem; color: var(--ink-mute); }
+
+  .svc__pull { margin-block: clamp(2rem, 4vw, 3rem); max-width: 26ch; }
+
+  .svc__structure {
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid var(--rule);
+  }
+  .svc--dark .svc__structure { border-top-color: rgba(255, 255, 255, 0.14); }
+  .svc__structure > h3 { margin-bottom: 1.2rem; }
+  .svc__standfirst { margin-bottom: 1.8rem; max-width: 58ch; }
+  .svc__gap {
+    font-size: 0.82rem;
+    letter-spacing: 0.02em;
+    color: var(--ink-mute);
+    margin-top: 0.8rem;
+  }
+  .svc--dark .svc__gap { color: #a99cb5; }
+  .svc__q { font-family: var(--display); font-size: var(--step-1); line-height: 1.35; }
+  .svc__note { margin-top: 2rem; font-size: 0.92rem; color: var(--ink-mute); max-width: 58ch; }
+  .svc--dark .svc__note { color: #a99cb5; }
+
+  .svc__aside {
+    border-left: 2px solid var(--bronze);
+    padding: 0.2rem 0 0.2rem 1.4rem;
+    font-size: 0.92rem;
+    color: var(--ink-soft);
+    max-width: 62ch;
+    margin-bottom: clamp(2rem, 4vw, 3rem);
+  }
+  .svc__aside a { color: var(--plum-700); text-underline-offset: 3px; }
+
+  .svc__pair {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.4rem;
+    margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  }
+  .svc__pair .card p { font-size: 0.94rem; }
+  .svc__pair .card .svc__figure {
+    font-family: var(--display);
+    font-size: clamp(2.6rem, 5vw, 3.6rem);
+    line-height: 1;
+    color: var(--gold);
+    margin-bottom: 0.35rem;
+  }
+  .svc__pair .card .svc__figure-sub { font-size: 0.9rem; margin-bottom: 1.4rem; }
+  .svc__includes {
+    list-style: none;
+    margin: 0 0 1.4rem;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .svc__includes li {
+    font-size: 0.9rem;
+    color: #c9bfd2;
+    padding-left: 1.3rem;
+    position: relative;
+  }
+  .svc__includes li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--bronze);
+  }
+  .svc__pair .card .svc__fine { font-size: 0.8rem; color: #a99cb5; }
+
+  .svc__bullets { list-style: none; margin: 1.2rem 0 0; padding: 0; display: grid; gap: 0.9rem; }
+  .svc__bullets li {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    padding-left: 1.5rem;
+    position: relative;
+    max-width: 62ch;
+  }
+  .svc__bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.66em;
+    width: 7px;
+    height: 1px;
+    background: var(--bronze);
+  }
+
+  .svc__topic {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(2.5rem, 5vw, 4rem);
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    max-width: 68ch;
+  }
+  .svc__topic h3 { margin-bottom: 1.1rem; }
+
+  @media (max-width: 900px) {
+    .svc__head,
+    .svc__split { grid-template-columns: 1fr; }
+    .svc__media { max-width: 420px; }
+    .idx__item + .idx__item { border-left: 0; border-top: 1px solid var(--rule); }
+  }
+</style>

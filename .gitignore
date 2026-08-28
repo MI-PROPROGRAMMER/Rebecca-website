@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+.pnpm-store/
+
+# build output
+dist/
+.astro/
+.output/
+
+# deploy
+.vercel/
+.netlify/
+
+# env — never commit Formspree ids, API keys, or anything else
+.env
+.env.*
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+
+# macOS
+.DS_Store
+
+# editor
+.vscode/
+.idea/
+*.swp

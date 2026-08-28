@@ -1,0 +1,45 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="foot">
+  <div class="shell foot__inner">
+    <a class="foot__brand" href="/">
+      <img src="/images/logo-snr.jpg" alt="SNR Solutions ByDesign" width="52" height="52" />
+    </a>
+
+    <nav class="foot__links" aria-label="Footer">
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/resource-centre">Resource Centre</a>
+      <a href="/contact">Contact</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/terms">Terms and Conditions</a>
+    </nav>
+
+    <p class="foot__legal">
+      © {year} SNR Solutions ByDesign<sup>®</sup>. All rights reserved.
+      QuantumFusion<sup>®</sup> is a registered trademark.
+    </p>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    background: var(--plum-900);
+    color: #a99cb5;
+    padding-block: 3.5rem 2.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .foot__inner { display: grid; gap: 2rem; justify-items: center; text-align: center; }
+  .foot__brand img { border-radius: 50%; opacity: 0.9; }
+  .foot__links { display: flex; flex-wrap: wrap; gap: 1.6rem; justify-content: center; }
+  .foot__links a {
+    font-size: 0.82rem;
+    text-decoration: none;
+    color: #bfb3cb;
+    transition: color 0.2s ease;
+  }
+  .foot__links a:hover { color: var(--gold); }
+  .foot__legal { font-size: 0.76rem; max-width: none; margin: 0; letter-spacing: 0.01em; }
+  .foot__legal sup { font-size: 0.7em; }
+</style>

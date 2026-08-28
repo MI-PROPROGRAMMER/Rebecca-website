@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+
+<Base
+  title="Contact — SNR Solutions ByDesign®"
+  description="Ready to unlock strategic clarity, transformative leadership and seamless execution? Get in touch with Rebecca Klaassen."
+>
+  <section class="page-hero">
+    <div class="shell page-hero__grid">
+      <div>
+        <span class="eyebrow">Get in touch</span>
+        <h1>Let’s build <em>your future</em></h1>
+        <p class="lede">
+          Ready to unlock strategic clarity, transformative leadership, and seamless execution?
+          Whether you’re looking for immersive training, tailored coaching and consulting, or
+          enterprise-level transformation, we’re here to turn vision into action.
+        </p>
+        <p>
+          Get in touch now — because the right strategy, at the right time, makes all the
+          difference. Fill in your details, and let’s start shaping success together.
+        </p>
+
+        <ul class="contact-routes">
+          <li>
+            <span>Training and coaching</span>
+            <a href="/services">See the four ways to work together</a>
+          </li>
+          <li>
+            <span>Speaking enquiries</span>
+            <a href="/services#keynote-speaking">Keynote topics and formats</a>
+          </li>
+          <li>
+            <span>Direct</span>
+            <a href="mailto:Info@snrsolutionsbydesign.com.au">Info@snrsolutionsbydesign.com.au</a>
+          </li>
+        </ul>
+      </div>
+
+      <figure class="page-hero__portrait">
+        <img src="/images/rebecca-contact.jpg" alt="Rebecca Klaassen" width="731" height="1024" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <ContactBlock heading="Send me a note" />
+</Base>
+
+<style>
+  .contact-routes {
+    list-style: none;
+    margin: 2.4rem 0 0;
+    padding: 1.8rem 0 0;
+    border-top: 1px solid var(--rule);
+    display: grid;
+    gap: 1.2rem;
+  }
+  .contact-routes li { display: grid; gap: 0.3rem; }
+  .contact-routes span {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .contact-routes a {
+    font-family: var(--display);
+    font-size: 1.1rem;
+    color: var(--plum-700);
+    text-decoration-color: var(--rule);
+    text-underline-offset: 4px;
+  }
+  .contact-routes a:hover { text-decoration-color: var(--bronze); }
+</style>
