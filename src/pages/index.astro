@@ -25,6 +25,7 @@ const services = [
     text: 'A three-day foundation in the five QuantumFusion® principles, spaced across six weeks with real application in your organisation between sessions.',
     who: 'Executive, senior and emerging leaders seeking immediate insights.',
     img: '/images/svc-essentials.jpg',
+    pos: '72% center',
     href: '/services#essentials-training',
   },
   {
@@ -33,6 +34,7 @@ const services = [
     text: 'Six private one-to-one sessions for chief-level leaders navigating AI pressure, exposure and ambiguity, plus support between sessions.',
     who: 'The leader spending money on a pilot that hasn’t delivered, who needs a sounding board, not another framework.',
     img: '/images/svc-sounding-board.jpg',
+    pos: 'center 18%',
     href: '/services#leadership-sounding-board',
   },
   {
@@ -41,6 +43,7 @@ const services = [
     text: 'Formal, onsite coaching delivered through the lens of QuantumFusion®, for leadership teams building long-term strategy execution.',
     who: 'Teams, not individuals — building coherence and conscious leadership at scale.',
     img: '/images/svc-immersion.jpg',
+    pos: 'center center',
     href: '/services#leadership-immersion',
   },
   {
@@ -49,6 +52,7 @@ const services = [
     text: 'Future-focused keynotes on people-first leadership, the Human-to-AI shift, and operating models for the 5th revolution.',
     who: 'Event organisers, conferences and in-house leadership summits.',
     img: '/images/svc-keynote.jpg',
+    pos: 'center 14%',
     href: '/services#keynote-speaking',
   },
 ];
@@ -59,30 +63,30 @@ const services = [
   <section class="hero">
     <div class="shell hero__grid">
       <div class="hero__copy">
-        <span class="eyebrow">Human-to-AI Transformation Partner</span>
-        <h1>
+        <span class="eyebrow" data-enter>Human-to-AI Transformation Partner</span>
+        <h1 data-enter>
           Lead your people through the <em>Human-AI</em> era
         </h1>
-        <p class="lede hero__lede">
+        <p class="lede hero__lede" data-enter>
           Most leaders chasing AI results right now have already spent real money on a pilot
           that hasn’t delivered. Their people are scared, resistant or quietly checked out.
           And underneath it all, a fear they’d never say out loud in the boardroom: that
           they’ll win the quarter and lose the soul of the company they spent years building.
         </p>
-        <p class="hero__method">
+        <p class="hero__method" data-enter>
           <span class="qf">QuantumFusion<sup>®</sup></span> is the practical method that brings
           Human Intelligence into how strategy, culture and technology operate together, so AI
           adoption never outpaces human readiness.
         </p>
-        <div class="hero__actions">
+        <div class="hero__actions" data-enter>
           <a class="btn btn--solid" href="/contact">Book a discovery call</a>
           <a class="btn btn--ghost" href="/services">Training and coaching</a>
         </div>
       </div>
 
-      <figure class="hero__portrait">
+      <figure class="hero__portrait" data-enter>
         <img
-          src="/images/rebecca-hero.jpg"
+          src="/images/rebecca-hero.jpg" data-parallax
           alt="Rebecca Klaassen, creator of QuantumFusion and founder of SNR Solutions ByDesign"
           width="900" height="1200" fetchpriority="high"
         />
@@ -102,7 +106,7 @@ const services = [
     <div class="shell">
       <div class="fracture__head reveal">
         <span class="eyebrow">The pattern</span>
-        <h2>The problem isn’t your strategy.<br />It’s that nobody connected the dots.</h2>
+        <h2 class="reveal-mask">The problem isn’t your strategy.<br />It’s that nobody connected the dots.</h2>
       </div>
 
       <div class="fracture__grid">
@@ -114,9 +118,43 @@ const services = [
         ))}
       </div>
 
-      <p class="fracture__verdict reveal">
+      <p class="fracture__verdict reveal-mask">
         AI doesn’t fix a fractured culture. <em>It amplifies it.</em>
       </p>
+    </div>
+  </section>
+
+  <!-- ─────────────  Readiness check  ───────────── -->
+  <section class="section check">
+    <div class="shell check__inner reveal">
+      <div class="check__copy">
+        <span class="eyebrow">Before we talk</span>
+        <h2>Which of the five is costing you?</h2>
+        <p class="lede">
+          Eight questions, scored against the five <span class="qf">QuantumFusion<sup>®</sup></span>
+          components, with the research attached to each. You’ll know which part of the system is
+          holding and which one is quietly leaking.
+        </p>
+        <a class="btn btn--solid" href="/readiness">Take the readiness check</a>
+        <span class="check__meta">About 90 seconds · Nothing stored</span>
+      </div>
+
+      <div class="check__viz" aria-hidden="true">
+        <svg viewBox="0 0 200 200">
+          <g transform="rotate(-90 100 100)" fill="none">
+            <circle cx="100" cy="100" r="82" stroke="var(--rule)" stroke-width="13"
+                    stroke-dasharray="93.1 422.0" stroke-dashoffset="0" />
+            <circle cx="100" cy="100" r="82" stroke="var(--bronze)" stroke-width="13"
+                    stroke-dasharray="70 445.1" stroke-dashoffset="-103.1" />
+            <circle cx="100" cy="100" r="82" stroke="var(--rule)" stroke-width="13"
+                    stroke-dasharray="93.1 422.0" stroke-dashoffset="-206.2" />
+            <circle cx="100" cy="100" r="82" stroke="var(--plum-500)" stroke-width="13"
+                    stroke-dasharray="34 481.1" stroke-dashoffset="-309.3" />
+            <circle cx="100" cy="100" r="82" stroke="var(--rule)" stroke-width="13"
+                    stroke-dasharray="93.1 422.0" stroke-dashoffset="-412.4" />
+          </g>
+        </svg>
+      </div>
     </div>
   </section>
 
@@ -126,7 +164,7 @@ const services = [
       <div class="method-chapter__intro">
         <div class="method-chapter__intro-head">
           <span class="eyebrow eyebrow--light">Introducing <span class="qf">QuantumFusion<sup>®</sup></span></span>
-          <h2>The Human-to-AI<br />transformation method</h2>
+          <h2 class="reveal-mask">The Human-to-AI<br />transformation method</h2>
         </div>
         <div class="method-chapter__intro-body">
           <p class="lede">
@@ -160,7 +198,7 @@ const services = [
   <section class="section meet" id="rebecca">
     <div class="shell meet__grid">
       <figure class="meet__portrait reveal">
-        <img src="/images/rebecca-meet.jpg" alt="Rebecca Klaassen" width="900" height="1100" loading="lazy" />
+        <img src="/images/rebecca-meet.jpg" data-parallax alt="Rebecca Klaassen" width="900" height="1100" loading="lazy" />
       </figure>
 
       <div class="meet__copy reveal">
@@ -216,7 +254,7 @@ const services = [
         {services.map((s) => (
           <a class="way reveal" href={s.href}>
             <span class="way__media">
-              <img src={s.img} alt="" width="800" height="600" loading="lazy" />
+              <img src={s.img} alt="" width="800" height="600" loading="lazy" style={`object-position: ${s.pos}`} />
             </span>
             <span class="way__body">
               <span class="way__kicker">{s.kicker}</span>
@@ -320,6 +358,23 @@ const services = [
     margin: clamp(2.5rem, 5vw, 4rem) 0 0;
   }
   .fracture__verdict em { font-style: italic; color: var(--bronze-deep); }
+
+  /* ─── Readiness check ─── */
+  .check__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.5fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .check__copy h2 { margin-bottom: 1.1rem; max-width: 18ch; }
+  .check__copy .btn { margin-top: 1.6rem; }
+  .check__meta {
+    display: block;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    color: var(--ink-mute);
+  }
+  .check__viz svg { width: min(230px, 60vw); height: auto; margin-inline: auto; display: block; }
 
   /* ─── Method chapter ─── */
   .method-chapter::before {
@@ -489,11 +544,16 @@ const services = [
   @media (max-width: 900px) {
     .hero__grid,
     .method-chapter__intro,
+    .check__inner,
     .meet__grid { grid-template-columns: 1fr; }
     .hero__portrait { order: -1; max-width: 380px; }
     .hero__portrait::before { display: none; }
     .meet__portrait { position: static; max-width: 420px; }
     .fracture__item + .fracture__item { border-left: 0; padding-left: 0; }
     .fracture__item { padding-right: 0; }
+  }
+
+  @media (max-width: 620px) {
+    .ways__grid { grid-template-columns: 1fr; }
   }
 </style>

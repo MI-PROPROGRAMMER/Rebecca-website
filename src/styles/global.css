@@ -177,16 +177,69 @@ p:last-child { margin-bottom: 0; }
   margin: 0;
 }
 
-/* ---------- Reveal on scroll ---------- */
+/* ---------- Motion ---------- */
+:root {
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --reveal-delay: 0ms;
+  --enter-delay: 0ms;
+}
+
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.7s cubic-bezier(0.22,0.61,0.36,1),
-              transform 0.7s cubic-bezier(0.22,0.61,0.36,1);
+  transform: translateY(22px);
+  transition: opacity 0.75s var(--ease-out) var(--reveal-delay),
+              transform 0.75s var(--ease-out) var(--reveal-delay);
 }
 .reveal.is-in { opacity: 1; transform: none; }
+
+/* Editorial wipe for headings — reveals bottom-up like ink settling */
+.reveal-mask {
+  clip-path: inset(0 0 105% 0);
+  transform: translateY(12px);
+  transition: clip-path 0.95s var(--ease-out) var(--reveal-delay),
+              transform 0.95s var(--ease-out) var(--reveal-delay);
+}
+.reveal-mask.is-in { clip-path: inset(0 0 -25% 0); transform: none; }
+
+/* Page-load entrance, above the fold */
+[data-enter] {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 0.85s var(--ease-out) var(--enter-delay),
+              transform 0.85s var(--ease-out) var(--enter-delay);
+}
+[data-enter].is-in { opacity: 1; transform: none; }
+
+[data-parallax] { will-change: transform; }
+
+/* Cross-page transition */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out 0.28s var(--ease-out) both; }
+::view-transition-new(root) { animation: vt-in 0.42s var(--ease-out) both; }
+@keyframes vt-out { to { opacity: 0; } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(10px); } }
+
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; }
+  .reveal, .reveal-mask, [data-enter] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+    transition: none;
+  }
+  [data-parallax] { transform: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .skip-link {
@@ -307,4 +360,123 @@ p:last-child { margin-bottom: 0; }
   .page-hero__portrait { order: -1; max-width: 360px; }
   .step { grid-template-columns: 1fr; gap: 0.6rem; }
   .step__marker { padding-top: 0; }
+}
+
+
+/* ============================================================
+   Chat assistant message bubbles.
+   These live here, not in ChatWidget.astro, because the bubbles are
+   created at runtime with document.createElement and so never receive
+   Astro's scoped-style attribute.
+   ============================================================ */
+
+.cw__msg {
+  max-width: 84%;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  padding: 0.72em 0.95em;
+  border-radius: 12px;
+  animation: cw-msg 0.32s var(--ease-out);
+}
+@keyframes cw-msg {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+.cw__msg--bot {
+  align-self: flex-start;
+  background: var(--bone-deep);
+  border: 1px solid var(--rule);
+  border-bottom-left-radius: 3px;
+  color: var(--ink-soft);
+}
+.cw__msg--me {
+  align-self: flex-end;
+  background: var(--plum-700);
+  color: var(--bone);
+  border-bottom-right-radius: 3px;
+}
+.cw__msg a { color: inherit; text-underline-offset: 3px; }
+.cw__msg--bot a { color: var(--plum-700); font-weight: 500; }
+
+.cw__typing { display: flex; gap: 4px; padding: 0.9em 1em; }
+.cw__typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--ink-mute);
+  animation: cw-bounce 1.1s infinite ease-in-out;
+}
+.cw__typing span:nth-child(2) { animation-delay: 0.15s; }
+.cw__typing span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes cw-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+
+/* Caret trailing the text while an answer types itself out */
+.cw__msg--typing::after {
+  content: '';
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  vertical-align: -0.15em;
+  background: var(--bronze);
+  animation: cw-caret 0.8s steps(1) infinite;
+}
+@keyframes cw-caret {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cw__msg { animation: none; }
+  .cw__typing span { animation: none; opacity: 0.6; }
+  .cw__msg--typing::after { display: none; }
+}
+
+
+/* ============================================================
+   Readiness check — runtime-built pieces.
+   The legend rows are created with document.createElement, so like the
+   chat bubbles they never receive Astro's scoped-style attribute.
+   ============================================================ */
+
+.rd__legend {
+  display: grid;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+  font-size: 0.82rem;
+}
+.rd__legend div {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.rd__legend div:last-child { border-bottom: 0; padding-bottom: 0; }
+.rd__legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--bronze);
+}
+.rd__legend i[data-weak] { background: var(--plum-500); }
+.rd__legend span:last-child {
+  margin-left: auto;
+  color: var(--ink-mute);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Body copy inside .evidence must not inherit the eyebrow treatment
+   that `.evidence span` applies to the label. */
+.evidence .rd__ev-body {
+  display: inline;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  color: inherit;
+  margin: 0;
 }

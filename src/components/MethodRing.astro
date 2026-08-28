@@ -180,28 +180,34 @@ const DASH = SEG - 8;        // 8-unit gap between segments
 </style>
 
 <script>
-  const names = ['Activate Energy', 'Align Direction', 'Create Coherence', 'Measure Outcomes', 'Adapt Feedback'];
-  const segs = document.querySelectorAll('[data-seg]');
-  const numEl = document.querySelector('[data-ring-num]');
-  const lblEl = document.querySelector('[data-ring-lbl]');
+  function initMethodRing() {
+    const names = ['Activate Energy', 'Align Direction', 'Create Coherence', 'Measure Outcomes', 'Adapt Feedback'];
+    const segs = document.querySelectorAll('[data-seg]');
+    const numEl = document.querySelector('[data-ring-num]');
+    const lblEl = document.querySelector('[data-ring-lbl]');
+    if (!segs.length) return;
 
-  const setActive = (idx) => {
-    segs.forEach((s, i) => {
-      s.toggleAttribute('data-active', i === idx);
-      s.toggleAttribute('data-done', i < idx);
-    });
-    if (numEl) numEl.textContent = String(idx + 1).padStart(2, '0');
-    if (lblEl) lblEl.textContent = names[idx];
-  };
+    const setActive = (idx) => {
+      segs.forEach((s, i) => {
+        s.toggleAttribute('data-active', i === idx);
+        s.toggleAttribute('data-done', i < idx);
+      });
+      if (numEl) numEl.textContent = String(idx + 1).padStart(2, '0');
+      if (lblEl) lblEl.textContent = names[idx];
+    };
 
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const e of entries) {
-        if (e.isIntersecting) setActive(Number(e.target.dataset.principle));
-      }
-    },
-    { rootMargin: '-45% 0px -45% 0px' }
-  );
-  document.querySelectorAll('[data-principle]').forEach((el) => io.observe(el));
-  setActive(0);
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setActive(Number(e.target.dataset.principle));
+        }
+      },
+      { rootMargin: '-45% 0px -45% 0px' }
+    );
+    document.querySelectorAll('[data-principle]').forEach((el) => io.observe(el));
+    setActive(0);
+  }
+
+  initMethodRing();
+  document.addEventListener('astro:page-load', initMethodRing);
 </script>

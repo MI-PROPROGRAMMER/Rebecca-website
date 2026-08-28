@@ -1,0 +1,462 @@
+---
+// Human-AI Readiness — an indicative self-assessment scored across the five
+// QuantumFusion® components. Every question and every evidence line is drawn
+// from Rebecca's own copy; nothing here is invented, and the result is
+// labelled indicative rather than presented as a validated instrument.
+const components = [
+  {
+    key: 'activate',
+    n: '01',
+    name: 'Activate Energy',
+    gap: 'Willingness is thin. People are complying, not choosing.',
+    strong: 'People are genuinely willing, not just compliant.',
+    evidence:
+      'Where legitimacy holds early, roughly one in three organisations reach genuine uplift. Where it slips, even briefly, the research found none.',
+  },
+  {
+    key: 'align',
+    n: '02',
+    name: 'Align Direction',
+    gap: 'Direction was cascaded, not co-authored. It thins out on the way down.',
+    strong: 'Direction is co-authored and lives in daily decisions.',
+    evidence:
+      'Real co-authorship before deployment shows up nearly four times as often in organisations that stay ahead of the curve.',
+  },
+  {
+    key: 'coherence',
+    n: '03',
+    name: 'Create Coherence',
+    gap: 'Technology went on before the governance and the process were redesigned.',
+    strong: 'Governance and process were settled before the technology switched on.',
+    evidence:
+      'Governance written before the technology switches on is the single strongest pattern in the research, three times as common in organisations that thrive.',
+  },
+  {
+    key: 'measure',
+    n: '04',
+    name: 'Measure Outcomes',
+    gap: 'Delivery is measured. Human coherence is not.',
+    strong: 'Value and human coherence are measured alongside delivery.',
+    evidence:
+      'Legitimacy is the strongest early predictor in the entire study, ahead of every other measured variable.',
+  },
+  {
+    key: 'adapt',
+    n: '05',
+    name: 'Adapt Feedback',
+    gap: 'Feedback arrives in a review, after something has already gone wrong.',
+    strong: 'The loop is built into the rhythm of the work.',
+    evidence:
+      'Treating people as co-authors of change, not friction, is what actually keeps trust and capability intact through the transition.',
+  },
+];
+
+const questions = [
+  { c: 'activate',  q: 'Our people are genuinely willing about AI, not just complying with it.' },
+  { c: 'activate',  q: 'People can say what they actually think about the change without it costing them.' },
+  { c: 'align',     q: 'Our AI direction was co-authored with the people who have to deliver it, not cascaded to them.' },
+  { c: 'align',     q: 'Someone three levels down could tell you what our AI direction means for their daily decisions.' },
+  { c: 'coherence', q: 'We wrote our governance before we switched the technology on.' },
+  { c: 'coherence', q: 'We redesigned the underlying process before adding AI on top of it.' },
+  { c: 'measure',   q: 'We measure trust and human coherence alongside delivery metrics.' },
+  { c: 'adapt',     q: 'Feedback reaches decision-makers inside the rhythm of the work, not in a review afterwards.' },
+];
+
+const scale = [
+  { v: 0, label: 'Not at all' },
+  { v: 1, label: 'Rarely' },
+  { v: 2, label: 'Mostly' },
+  { v: 3, label: 'Consistently' },
+];
+
+const C = 565.4867;      // circumference at r=90
+const SEG = C / 5;
+const GAP = 10;
+const VIS = SEG - GAP;   // drawable length per segment
+---
+
+<div class="rd" data-rd data-components={JSON.stringify(components)} data-questions={JSON.stringify(questions)}>
+
+  <!-- ── Intro ── -->
+  <section class="rd__stage rd__intro" data-rd-stage="intro">
+    <span class="eyebrow">The Human-AI readiness check</span>
+    <h2>Where is your organisation actually leaking?</h2>
+    <p class="lede">
+      Eight questions, scored across the five <span class="qf">QuantumFusion<sup>®</sup></span>
+      components. You’ll see which part of the system is holding and which one is quietly costing
+      you, with what the research says about each.
+    </p>
+    <p class="rd__meta">Takes about 90 seconds · Nothing is stored unless you ask for the full read</p>
+    <button class="btn btn--solid" type="button" data-rd-start>Begin the check</button>
+  </section>
+
+  <!-- ── Questions ── -->
+  <section class="rd__stage rd__quiz" data-rd-stage="quiz" hidden>
+    <div class="rd__progress">
+      <span class="rd__count" data-rd-count>Question 1 of 8</span>
+      <span class="rd__bar"><span class="rd__bar-fill" data-rd-bar></span></span>
+    </div>
+
+    <p class="rd__component" data-rd-component></p>
+    <h3 class="rd__q" data-rd-question></h3>
+
+    <div class="rd__options" role="group" aria-label="Your answer" data-rd-options>
+      {scale.map((s) => (
+        <button class="rd__opt" type="button" data-rd-value={s.v}>
+          <span class="rd__opt-dot" aria-hidden="true"></span>
+          {s.label}
+        </button>
+      ))}
+    </div>
+
+    <button class="rd__back" type="button" data-rd-back hidden>← Previous question</button>
+  </section>
+
+  <!-- ── Result ── -->
+  <section class="rd__stage rd__result" data-rd-stage="result" hidden>
+    <div class="rd__result-grid">
+      <figure class="rd__wheel">
+        <svg viewBox="0 0 200 200" role="img" aria-labelledby="rd-wheel-title">
+          <title id="rd-wheel-title" data-rd-wheel-title>Your readiness across the five components</title>
+          <g transform="rotate(-90 100 100)" fill="none" stroke-linecap="butt">
+            {components.map((_, i) => (
+              <circle
+                class="rd__track" cx="100" cy="100" r="90" stroke-width="14"
+                stroke-dasharray={`${VIS} ${C - VIS}`}
+                stroke-dashoffset={-(i * SEG)}
+              />
+            ))}
+            {components.map((c, i) => (
+              <circle
+                class="rd__value" data-rd-arc={c.key} cx="100" cy="100" r="90" stroke-width="14"
+                stroke-dasharray={`0 ${C}`}
+                stroke-dashoffset={-(i * SEG)}
+              />
+            ))}
+          </g>
+          <text class="rd__score" x="100" y="97" text-anchor="middle" data-rd-score>0</text>
+          <text class="rd__score-sub" x="100" y="118" text-anchor="middle">out of 100</text>
+        </svg>
+        <figcaption class="rd__legend" data-rd-legend></figcaption>
+      </figure>
+
+      <div class="rd__readout">
+        <span class="eyebrow">Your read</span>
+        <h3 data-rd-verdict></h3>
+        <p class="rd__weak-lead" data-rd-weak-lead></p>
+        <p class="evidence"><span>What the research says</span><span class="rd__ev-body" data-rd-weak-evidence></span></p>
+
+        <p class="rd__strong" data-rd-strong></p>
+
+        <p class="rd__caveat">
+          Indicative only — a self-assessment, not a formal diagnostic. The real one is run with
+          you, on your evidence, not your impressions.
+        </p>
+
+        <div class="rd__actions">
+          <a class="btn btn--solid" href="/contact">Talk it through with Rebecca</a>
+          <button class="btn btn--ghost" type="button" data-rd-restart>Start again</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<style>
+  .rd {
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 6px 6px 6px 56px;
+    padding: clamp(1.8rem, 4vw, 3.4rem);
+    min-height: 30rem;
+    display: flex;
+    align-items: center;
+  }
+  .rd__stage { width: 100%; }
+  .rd__stage[hidden] { display: none; }
+  .rd__stage:not([hidden]) { animation: rd-in 0.45s var(--ease-out); }
+  @keyframes rd-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .rd__intro h2 { margin-bottom: 1.1rem; max-width: 18ch; }
+  .rd__meta {
+    font-size: 0.8rem;
+    color: var(--ink-mute);
+    margin: 1.6rem 0 1.8rem;
+  }
+
+  /* ── Quiz ── */
+  .rd__progress { margin-bottom: 2.2rem; }
+  .rd__count {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 0.7rem;
+  }
+  .rd__bar {
+    display: block;
+    height: 2px;
+    background: var(--rule);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .rd__bar-fill {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--bronze);
+    transition: width 0.45s var(--ease-out);
+  }
+
+  .rd__component {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--bronze-deep);
+    margin-bottom: 0.9rem;
+  }
+  .rd__q {
+    font-size: var(--step-2);
+    line-height: 1.25;
+    max-width: 24ch;
+    margin-bottom: 2rem;
+  }
+
+  .rd__options { display: grid; gap: 0.6rem; max-width: 30rem; }
+  .rd__opt {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    font: inherit;
+    font-size: 0.95rem;
+    text-align: left;
+    color: var(--ink-soft);
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.85em 1.3em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  }
+  .rd__opt:hover { border-color: var(--bronze); transform: translateX(3px); }
+  .rd__opt-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    flex: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .rd__opt:hover .rd__opt-dot { border-color: var(--bronze); background: var(--bronze); }
+
+  .rd__back {
+    margin-top: 1.8rem;
+    background: none;
+    border: 0;
+    font: inherit;
+    font-size: 0.82rem;
+    color: var(--ink-mute);
+    cursor: pointer;
+    padding: 0;
+  }
+  .rd__back:hover { color: var(--plum-700); }
+  .rd__back[hidden] { display: none; }
+
+  /* ── Result ── */
+  .rd__result-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    align-items: center;
+  }
+  .rd__wheel { margin: 0; }
+  .rd__wheel svg { width: min(330px, 100%); height: auto; display: block; margin-inline: auto; }
+
+  .rd__track { stroke: var(--bone-deep); }
+  .rd__value {
+    stroke: var(--bronze);
+    transition: stroke-dasharray 1s var(--ease-out), stroke 0.6s ease;
+  }
+  .rd__value[data-weakest] { stroke: var(--plum-500); }
+
+  .rd__score {
+    font-family: var(--display);
+    font-size: 3rem;
+    fill: var(--ink);
+  }
+  .rd__score-sub {
+    font-family: var(--sans);
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    fill: var(--ink-mute);
+  }
+
+  .rd__readout h3 { font-size: var(--step-2); margin-bottom: 1rem; max-width: 20ch; }
+  .rd__weak-lead { font-size: 1.02rem; color: var(--ink-soft); }
+  .rd__strong { font-size: 0.94rem; color: var(--ink-mute); margin-top: 1.4rem; }
+  .rd__caveat {
+    font-size: 0.8rem;
+    color: var(--ink-mute);
+    border-left: 1px solid var(--rule);
+    padding-left: 1rem;
+    margin: 1.8rem 0;
+  }
+  .rd__actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }
+
+  @media (max-width: 860px) {
+    .rd__result-grid { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rd__stage:not([hidden]) { animation: none; }
+    .rd__value { transition: none; }
+    .rd__opt:hover { transform: none; }
+  }
+</style>
+
+<script>
+  function initReadiness() {
+    const root = document.querySelector('[data-rd]');
+    if (!root || root.dataset.rdReady === '1') return;
+    root.dataset.rdReady = '1';
+
+    const COMPONENTS = JSON.parse(root.dataset.components);
+    const QUESTIONS = JSON.parse(root.dataset.questions);
+    const MAX = 3; // top of the answer scale
+    const C = 565.4867;
+    const VIS = C / 5 - 10;
+
+    const stage = (name) =>
+      root.querySelectorAll('[data-rd-stage]').forEach((s) => {
+        s.hidden = s.dataset.rdStage !== name;
+      });
+
+    const el = (sel) => root.querySelector(sel);
+    const answers = new Array(QUESTIONS.length).fill(null);
+    let at = 0;
+
+    const paintQuestion = () => {
+      const q = QUESTIONS[at];
+      const comp = COMPONENTS.find((c) => c.key === q.c);
+      el('[data-rd-count]').textContent = `Question ${at + 1} of ${QUESTIONS.length}`;
+      el('[data-rd-bar]').style.width = `${(at / QUESTIONS.length) * 100}%`;
+      el('[data-rd-component]').textContent = `${comp.n} · ${comp.name}`;
+      el('[data-rd-question]').textContent = q.q;
+      el('[data-rd-back]').hidden = at === 0;
+      root.querySelectorAll('[data-rd-value]').forEach((b) => {
+        b.setAttribute('aria-pressed', String(Number(b.dataset.rdValue) === answers[at]));
+      });
+    };
+
+    const scores = () => {
+      const out = {};
+      for (const c of COMPONENTS) {
+        const mine = QUESTIONS.map((q, i) => (q.c === c.key ? answers[i] : null)).filter((v) => v !== null);
+        const avg = mine.reduce((a, b) => a + b, 0) / (mine.length || 1);
+        out[c.key] = Math.round((avg / MAX) * 100);
+      }
+      return out;
+    };
+
+    const showResult = () => {
+      const s = scores();
+      const overall = Math.round(Object.values(s).reduce((a, b) => a + b, 0) / COMPONENTS.length);
+
+      // Lowest score decides what she'd look at first; ties break on her own
+      // stated order, since the sequence itself is load-bearing in her method.
+      let weakest = COMPONENTS[0];
+      for (const c of COMPONENTS) if (s[c.key] < s[weakest.key]) weakest = c;
+      let best = COMPONENTS[0];
+      for (const c of COMPONENTS) if (s[c.key] > s[best.key]) best = c;
+
+      stage('result');
+
+      const verdict =
+        overall >= 75 ? 'The system is largely moving as one.'
+        : overall >= 50 ? 'It holds in places, and leaks in others.'
+        : overall >= 25 ? 'The pieces are running separately.'
+        : 'Strategy, culture and technology are pulling apart.';
+
+      el('[data-rd-verdict]').textContent = verdict;
+      el('[data-rd-weak-lead]').textContent = `Weakest right now: ${weakest.name}. ${weakest.gap}`;
+      el('[data-rd-weak-evidence]').textContent = weakest.evidence;
+      el('[data-rd-strong]').textContent =
+        best.key === weakest.key ? '' : `Holding best: ${best.name}. ${best.strong}`;
+      el('[data-rd-wheel-title]').textContent =
+        `Your readiness: ${overall} out of 100. Weakest component, ${weakest.name}.`;
+
+      // Legend
+      const legend = el('[data-rd-legend]');
+      legend.innerHTML = '';
+      for (const c of COMPONENTS) {
+        const row = document.createElement('div');
+        const dot = document.createElement('i');
+        if (c.key === weakest.key) dot.setAttribute('data-weak', '');
+        const name = document.createElement('span');
+        name.textContent = c.name;
+        const val = document.createElement('span');
+        val.textContent = `${s[c.key]}`;
+        row.append(dot, name, val);
+        legend.appendChild(row);
+      }
+
+      // Fill the arcs, one after another
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      COMPONENTS.forEach((c, i) => {
+        const arc = root.querySelector(`[data-rd-arc="${c.key}"]`);
+        arc.toggleAttribute('data-weakest', c.key === weakest.key);
+        const len = (VIS * s[c.key]) / 100;
+        const draw = () => { arc.setAttribute('stroke-dasharray', `${len} ${C - len}`); };
+        reduce ? draw() : setTimeout(draw, 160 + i * 140);
+      });
+
+      // Count the centre number up
+      const scoreEl = el('[data-rd-score]');
+      if (reduce) { scoreEl.textContent = String(overall); return; }
+      let shown = 0;
+      const step = Math.max(1, Math.round(overall / 34));
+      const tick = () => {
+        shown = Math.min(overall, shown + step);
+        scoreEl.textContent = String(shown);
+        if (shown < overall) setTimeout(tick, 26);
+      };
+      setTimeout(tick, 300);
+    };
+
+    el('[data-rd-start]').addEventListener('click', () => {
+      stage('quiz');
+      paintQuestion();
+      el('[data-rd-options]').querySelector('button').focus();
+    });
+
+    root.querySelectorAll('[data-rd-value]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        answers[at] = Number(btn.dataset.rdValue);
+        if (at < QUESTIONS.length - 1) { at++; paintQuestion(); }
+        else showResult();
+      });
+    });
+
+    el('[data-rd-back]').addEventListener('click', () => {
+      if (at > 0) { at--; paintQuestion(); }
+    });
+
+    el('[data-rd-restart]').addEventListener('click', () => {
+      answers.fill(null);
+      at = 0;
+      root.querySelectorAll('[data-rd-arc]').forEach((a) => {
+        a.setAttribute('stroke-dasharray', `0 ${C}`);
+        a.removeAttribute('data-weakest');
+      });
+      el('[data-rd-score]').textContent = '0';
+      stage('intro');
+    });
+  }
+
+  initReadiness();
+  document.addEventListener('astro:page-load', initReadiness);
+</script>

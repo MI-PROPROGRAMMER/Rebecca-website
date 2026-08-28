@@ -1,0 +1,87 @@
+---
+import Base from '../layouts/Base.astro';
+import ReadinessTool from '../components/ReadinessTool.astro';
+import ContactBlock from '../components/ContactBlock.astro';
+---
+
+<Base
+  title="Human-AI Readiness Check — SNR Solutions ByDesign®"
+  description="Eight questions, scored across the five QuantumFusion® components. See which part of your system is holding and which is quietly costing you."
+>
+  <section class="page-hero rdp__hero">
+    <div class="shell page-hero__grid page-hero__grid--wide">
+      <div>
+        <span class="eyebrow">Readiness check</span>
+        <h1 class="reveal-mask is-in">AI doesn’t fix a fractured culture. <em>Find the fracture.</em></h1>
+        <p class="lede">
+          Most AI pilots don’t stall on the technology. They stall on one of five things, and
+          leaders usually already sense which one. This puts a number on it.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rdp">
+    <div class="shell">
+      <ReadinessTool />
+    </div>
+  </section>
+
+  <section class="section rdp__after">
+    <div class="shell rdp__after-grid">
+      <div class="reveal">
+        <span class="eyebrow">What this is built on</span>
+        <h2>The same five components Rebecca runs properly.</h2>
+        <p>
+          The check is scored against <span class="qf">QuantumFusion<sup>®</sup></span>, the method
+          behind every engagement — and the evidence attached to each component comes from the 5th
+          Revolution Research Programme’s independent study of 1,300 real cases of AI adoption.
+        </p>
+        <p>
+          A self-assessment tells you where to look. The
+          <a href="/services#leadership-sounding-board">Leadership Sounding Board</a> starts with a
+          proper diagnosis — run on your evidence, not your impressions.
+        </p>
+        <a class="btn btn--solid" href="/services">See how we work together</a>
+      </div>
+
+      <figure class="rdp__figure reveal">
+        <img
+          src="/images/quantumfusion-wheel.png"
+          alt="The QuantumFusion method wheel: Activate Energy, Align Direction, Create Coherence, Measure Outcomes and Adapt Feedback."
+          width="949" height="1024" loading="lazy"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <ContactBlock />
+</Base>
+
+<style>
+  .rdp__hero { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .rdp { padding-bottom: clamp(3rem, 6vw, 5rem); }
+
+  .rdp__after { background: var(--bone-deep); }
+  .rdp__after-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+    gap: clamp(2rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+  .rdp__after h2 { margin-bottom: 1.2rem; max-width: 20ch; }
+  .rdp__after .btn { margin-top: 1.4rem; }
+  .rdp__after a:not(.btn) { color: var(--plum-700); text-underline-offset: 3px; }
+  .rdp__figure { margin: 0; }
+  .rdp__figure img {
+    background: var(--white);
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    padding: 1.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .rdp__after-grid { grid-template-columns: 1fr; }
+    .rdp__figure { max-width: 380px; }
+  }
+</style>

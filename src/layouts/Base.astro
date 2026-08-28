@@ -1,7 +1,9 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import ChatWidget from '../components/ChatWidget.astro';
 
 const {
   title = 'SNR Solutions ByDesign® — Human-to-AI Transformation',
@@ -23,6 +25,8 @@ const {
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=Instrument+Sans:wght@400;500;600&display=swap"
     />
+
+    <ClientRouter />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -32,19 +36,99 @@ const {
     </main>
     <Footer />
 
+    {/* transition:persist lives on the widget's own root element */}
+    <ChatWidget />
+
     <script>
-      const io = new IntersectionObserver(
-        (entries) => {
-          for (const entry of entries) {
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-in');
-              io.unobserve(entry.target);
+      const REDUCE = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* ── Scroll reveals, staggered by position among their siblings ── */
+      function initReveals() {
+        const items = document.querySelectorAll('.reveal:not(.is-in), .reveal-mask:not(.is-in)');
+        if (REDUCE) {
+          items.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+
+        // Elements that animate together get an incremental delay so a row of
+        // cards cascades instead of snapping in as one block.
+        const seen = new Map();
+        items.forEach((el) => {
+          const parent = el.parentElement;
+          const n = seen.get(parent) ?? 0;
+          seen.set(parent, n + 1);
+          el.style.setProperty('--reveal-delay', `${Math.min(n, 5) * 90}ms`);
+        });
+
+        const io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-in');
+                io.unobserve(entry.target);
+              }
             }
-          }
-        },
-        { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
-      );
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+          },
+          { rootMargin: '0px 0px -8% 0px', threshold: 0.12 }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+
+      /* ── Page-load entrance for above-the-fold content ── */
+      function initEntrance() {
+        const stage = document.querySelectorAll('[data-enter]');
+        if (!stage.length) return;
+        if (REDUCE) {
+          stage.forEach((el) => el.classList.add('is-in'));
+          return;
+        }
+        stage.forEach((el, i) => {
+          el.style.setProperty('--enter-delay', `${i * 110}ms`);
+          requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('is-in')));
+        });
+      }
+
+      /* ── Gentle parallax on the large portraits ── */
+      let parallaxItems = [];
+      let ticking = false;
+
+      function positionParallax() {
+        const vh = window.innerHeight;
+        for (const el of parallaxItems) {
+          const r = el.getBoundingClientRect();
+          if (r.bottom < -200 || r.top > vh + 200) continue;
+          // -1 when entering from below, +1 when leaving above
+          const progress = (r.top + r.height / 2 - vh / 2) / vh;
+          const shift = Math.max(-1, Math.min(1, progress)) * -18;
+          el.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0)`;
+        }
+        ticking = false;
+      }
+
+      function onScroll() {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(positionParallax);
+        }
+      }
+
+      function initParallax() {
+        window.removeEventListener('scroll', onScroll);
+        parallaxItems = REDUCE ? [] : [...document.querySelectorAll('[data-parallax]')];
+        if (!parallaxItems.length) return;
+        window.addEventListener('scroll', onScroll, { passive: true });
+        positionParallax();
+      }
+
+      function initAll() {
+        initReveals();
+        initEntrance();
+        initParallax();
+      }
+
+      initAll();
+      // ClientRouter swaps the DOM on navigation, so everything re-binds here.
+      document.addEventListener('astro:page-load', initAll);
     </script>
   </body>
 </html>

@@ -1,0 +1,435 @@
+---
+// Scripted demo assistant. Every answer below is drawn from Rebecca's own
+// site copy — nothing is invented, no claim, price or commitment is made on
+// her behalf. Anything outside this set routes to the contact form rather
+// than guessing. Swap for a real model later behind a server proxy.
+const openers = [
+  'What is QuantumFusion?',
+  'How can I work with Rebecca?',
+  'What does it cost?',
+];
+---
+<div class="cw" data-cw transition:persist="snr-chat">
+  <button class="cw__fab" type="button" aria-expanded="false" aria-controls="cw-panel" data-cw-toggle>
+    <img class="cw__fab-logo" src="/images/logo-snr.jpg" alt="" width="48" height="48" />
+    <span class="cw__fab-close" aria-hidden="true"></span>
+    <span class="sr-only">Open chat with the SNR assistant</span>
+  </button>
+
+  <section class="cw__panel" id="cw-panel" data-cw-panel hidden aria-label="SNR assistant">
+    <header class="cw__head">
+      <span class="cw__avatar"><img src="/images/logo-snr.jpg" alt="" width="38" height="38" /></span>
+      <span class="cw__id">
+        <strong>SNR Assistant</strong>
+        <span class="cw__status">Ask about the method, the services or booking</span>
+      </span>
+      <span class="cw__tag">Demo</span>
+      <button class="cw__x" type="button" data-cw-close>
+        <span class="sr-only">Close chat</span>
+        <span aria-hidden="true">✕</span>
+      </button>
+    </header>
+
+    <div class="cw__log" data-cw-log role="log" aria-live="polite" aria-atomic="false"></div>
+
+    <div class="cw__chips" data-cw-chips>
+      {openers.map((o) => <button class="cw__chip" type="button" data-cw-ask={o}>{o}</button>)}
+    </div>
+
+    <form class="cw__form" data-cw-form>
+      <label class="sr-only" for="cw-input">Type your question</label>
+      <input id="cw-input" name="q" type="text" autocomplete="off" placeholder="Ask something…" data-cw-input />
+      <button class="cw__send" type="submit">
+        <span class="sr-only">Send</span>
+        <span aria-hidden="true">↑</span>
+      </button>
+    </form>
+
+    <p class="cw__fine">
+      Demo assistant — answers come from this site’s content.
+      For anything else, <a href="/contact">talk to Rebecca</a>.
+    </p>
+  </section>
+</div>
+
+<style>
+  .cw {
+    position: fixed;
+    right: clamp(1rem, 3vw, 2rem);
+    bottom: clamp(1rem, 3vw, 2rem);
+    z-index: 150;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.9rem;
+  }
+
+  /* ── Launcher ── */
+  .cw__fab {
+    position: relative;
+    width: 87px;
+    height: 87px;
+    border-radius: 50%;
+    border: 1px solid var(--rule);
+    background: var(--bone);
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 18px 42px -16px rgba(32, 18, 48, 0.55);
+    transition: transform 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+                box-shadow 0.28s ease, border-color 0.28s ease;
+  }
+  .cw__fab:hover { transform: translateY(-3px); border-color: var(--bronze); }
+  .cw__fab-logo {
+    border-radius: 50%;
+    transition: opacity 0.22s ease, transform 0.28s ease;
+  }
+  .cw__fab-close,
+  .cw__fab-close::before {
+    position: absolute;
+    width: 24px;
+    height: 2px;
+    background: var(--plum-800);
+    opacity: 0;
+    transition: opacity 0.22s ease, transform 0.28s ease;
+  }
+  .cw__fab-close { transform: rotate(45deg); }
+  .cw__fab-close::before { content: ''; left: 0; transform: rotate(90deg); }
+  .cw__fab[aria-expanded='true'] .cw__fab-logo { opacity: 0; transform: scale(0.7); }
+  .cw__fab[aria-expanded='true'] .cw__fab-close,
+  .cw__fab[aria-expanded='true'] .cw__fab-close::before { opacity: 1; }
+
+  /* A single attention pulse shortly after load, then never again. */
+  .cw__fab::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: 50%;
+    border: 1.5px solid var(--bronze);
+    opacity: 0;
+  }
+  .cw--nudge .cw__fab::after { animation: cw-pulse 2.4s ease-out 2; }
+  @keyframes cw-pulse {
+    0%   { opacity: 0.85; transform: scale(1); }
+    70%  { opacity: 0; transform: scale(1.45); }
+    100% { opacity: 0; transform: scale(1.45); }
+  }
+
+  /* ── Panel ── */
+  .cw__panel {
+    width: min(424px, calc(100vw - 2rem));
+    max-height: min(620px, calc(100vh - 9rem));
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 16px 16px 4px 16px;
+    box-shadow: 0 30px 70px -30px rgba(32, 18, 48, 0.55);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform-origin: bottom right;
+  }
+  .cw__panel[hidden] { display: none; }
+  .cw__panel:not([hidden]) { animation: cw-in 0.34s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  @keyframes cw-in {
+    from { opacity: 0; transform: translateY(14px) scale(0.94); }
+    to   { opacity: 1; transform: none; }
+  }
+
+  .cw__head {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 1.05rem 1.15rem;
+    background: var(--plum-900);
+    color: var(--bone);
+  }
+  .cw__avatar img { border-radius: 50%; display: block; }
+  .cw__id { display: flex; flex-direction: column; line-height: 1.25; margin-right: auto; }
+  .cw__id strong { font-size: 0.98rem; font-weight: 600; letter-spacing: 0.01em; }
+  .cw__status { font-size: 0.74rem; color: #a99cb5; }
+  .cw__tag {
+    font-size: 0.55rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--plum-900);
+    background: var(--bronze);
+    border-radius: 999px;
+    padding: 0.28em 0.7em;
+  }
+  .cw__x {
+    background: none;
+    border: 0;
+    color: #bfb3cb;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.3rem;
+    line-height: 1;
+  }
+  .cw__x:hover { color: var(--bone); }
+
+  .cw__log {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem 1.15rem 0.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    scroll-behavior: smooth;
+  }
+
+  .cw__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    padding: 0.5rem 1rem 0.7rem;
+  }
+  .cw__chip {
+    font: inherit;
+    font-size: 0.8rem;
+    color: var(--plum-700);
+    background: var(--bone);
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.45em 0.9em;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+  }
+  .cw__chip:hover { border-color: var(--bronze); background: var(--bone-deep); }
+
+  .cw__form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--rule);
+  }
+  .cw__form input {
+    flex: 1;
+    font: inherit;
+    font-size: 0.95rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    padding: 0.65em 1em;
+    background: var(--white);
+    color: var(--ink);
+  }
+  .cw__form input:focus { border-color: var(--bronze); outline-offset: 1px; }
+  .cw__send {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 0;
+    border-radius: 50%;
+    background: var(--plum-700);
+    color: var(--bone);
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+  }
+  .cw__send:hover { background: var(--plum-800); }
+
+  .cw__fine {
+    font-size: 0.72rem;
+    color: var(--ink-mute);
+    margin: 0;
+    padding: 0 1rem 0.9rem;
+    max-width: none;
+    line-height: 1.45;
+  }
+  .cw__fine a { color: var(--plum-700); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cw__panel:not([hidden]) { animation: none; }
+    .cw--nudge .cw__fab::after { animation: none; }
+  }
+
+  @media (max-width: 460px) {
+    .cw__panel { max-height: calc(100vh - 6.5rem); }
+  }
+</style>
+
+<script>
+  // Answers are lifted from Rebecca's own pages. If nothing scores, the
+  // assistant says so and hands off — it never fabricates.
+  const KB = [
+    {
+      keys: ['quantumfusion', 'method', 'framework', 'how does it work', 'five', '5 principles', 'principles'],
+      a: `QuantumFusion® connects strategy, culture and technology with Human Intelligence at its core, brought into one operating flow. Five components, in order: Activate Energy, Align Direction, Create Coherence, Measure Outcomes, Adapt Feedback. <a href="/about#method">See the full method</a>.`,
+    },
+    {
+      keys: ['service', 'services', 'work with', 'offer', 'programme', 'program', 'options', 'training', 'coaching'],
+      a: `Four ways: <a href="/services#essentials-training">Essentials Training</a> (3 days over 6 weeks), <a href="/services#leadership-sounding-board">Leadership Sounding Board</a> (six private sessions), <a href="/services#leadership-immersion">Leadership Immersion</a> (onsite, for teams), and <a href="/services#keynote-speaking">Keynote Speaking</a>.`,
+    },
+    {
+      keys: ['essential', 'three day', '3 day', 'six week', '6 week'],
+      a: `Essentials Training is a three-day foundation in the five principles, spaced across six weeks, with real application in your organisation between sessions. Built for executive, senior and emerging leaders. <a href="/services#essentials-training">Details</a>.`,
+    },
+    {
+      keys: ['sounding board', 'one-to-one', 'one to one', 'private session', '1:1', 'mentor'],
+      a: `The Leadership Sounding Board is six private one-to-one sessions for chief-level leaders, plus voice support between them. $5,000, and only three spots — that's what Rebecca can do at this depth. <a href="/services#leadership-sounding-board">Details</a>.`,
+    },
+    {
+      keys: ['immersion', 'onsite', 'on-site', 'team', 'leadership team'],
+      a: `Leadership Immersion is formal onsite coaching for a leadership team — diagnosis, capability uplift, then integration so it survives after she leaves the room. It's a team engagement, not one-to-one. <a href="/services#leadership-immersion">Details</a>.`,
+    },
+    {
+      keys: ['keynote', 'speak', 'speaker', 'event', 'conference', 'stage'],
+      a: `Rebecca speaks on the 5th revolution and the shift from the AI revolution to the Human Intelligence revolution. Recent topic: "The 5th Shift: How to Lead AI Transformation Without Breaking People, Trust or Delivery". <a href="/services#keynote-speaking">Details</a>.`,
+    },
+    {
+      keys: ['cost', 'price', 'pricing', 'how much', 'fee', 'invest', 'rate', '$'],
+      a: `The Leadership Sounding Board is $5,000 for six private sessions, including voice support and a mini diagnosis survey — the introductory rate for the first three spots. The other engagements are scoped per organisation, so those go through an enquiry. <a href="/contact">Ask about pricing</a>.`,
+    },
+    {
+      keys: ['who is', 'about rebecca', 'background', 'experience', 'her story', 'rebecca', 'credential', 'qualified'],
+      a: `Rebecca Klaassen is a Human-to-AI Transformation Partner and the creator of QuantumFusion®. Twenty years inside transformation — warehouse floors to boardrooms across APAC, at Volvo Group, Wesfarmers, Microsoft and Commonwealth Superannuation Corporation. <a href="/about">Read her story</a>.`,
+    },
+    {
+      keys: ['book', 'call', 'contact', 'talk', 'get in touch', 'email', 'reach', 'discovery', 'enquire', 'start'],
+      a: `Best next step is a discovery call. Tell her what you're navigating — if it's a fit you'll book a conversation, and if it isn't she'll say so. <a href="/contact">Book a discovery call</a> or email Info@snrsolutionsbydesign.com.au.`,
+    },
+    {
+      keys: ['research', 'evidence', 'proof', 'study', 'data', 'stats', 'fifth revolution'],
+      a: `The method is backed by the 5th Revolution Research Programme's independent study of 1,300 real cases of AI adoption. The strongest finding: governance written before the technology switches on is three times as common in organisations that thrive.`,
+    },
+    {
+      keys: ['newsletter', 'fifth element', 'subscribe', 'letter', 'blog', 'article'],
+      a: `The Fifth Element goes out monthly — research-backed, sent when there's genuinely something worth saying. <a href="/resource-centre#the-fifth-element">Subscribe here</a>.`,
+    },
+    {
+      keys: ['watch', 'listen', 'video', 'podcast', 'linkedin live', 'module'],
+      a: `There's a twelve-week LinkedIn Live series on Human Intelligence, organised by meetmagic — live and unscripted. <a href="/resource-centre#watch-and-listen">Watch and listen</a>.`,
+    },
+    {
+      keys: ['who do you work with', 'clients', 'suitable', 'right for', 'industry', 'sme', 'enterprise'],
+      a: `CEOs, founders and CPOs of people-first organisations navigating the Human-to-AI shift, from ambitious SMEs through to enterprise. The method is industry-agnostic.`,
+    },
+  ];
+
+  const FALLBACK = `I only know what's on this site, so I'd rather not guess at that one. Rebecca will answer it properly — <a href="/contact">send her the question</a> or email Info@snrsolutionsbydesign.com.au.`;
+  const GREETING = `Hi — I can tell you about the QuantumFusion® method, the four ways to work with Rebecca, or what things cost.`;
+
+  // The widget survives page transitions via transition:persist, but this
+  // script re-runs on every navigation, so binding is guarded to run once.
+  function initChat() {
+  const root   = document.querySelector('[data-cw]');
+  if (!root || root.dataset.cwReady === '1') return;
+  root.dataset.cwReady = '1';
+  const fab    = document.querySelector('[data-cw-toggle]');
+  const panel  = document.querySelector('[data-cw-panel]');
+  const log    = document.querySelector('[data-cw-log]');
+  const form   = document.querySelector('[data-cw-form]');
+  const input  = document.querySelector('[data-cw-input]');
+  const closeB = document.querySelector('[data-cw-close]');
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let greeted = false;
+
+  const bubble = (html, who) => {
+    const el = document.createElement('div');
+    el.className = `cw__msg cw__msg--${who}`;
+    el.innerHTML = html;
+    log.appendChild(el);
+    log.scrollTop = log.scrollHeight;
+    return el;
+  };
+
+  // Types an answer out character by character. The answers contain links, so
+  // this walks the parsed text nodes rather than the raw HTML string —
+  // otherwise the reader would watch the markup get typed out.
+  const typeBubble = (html, who) => {
+    const el = bubble(html, who);
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+    const parts = [];
+    let total = 0;
+
+    while (walker.nextNode()) {
+      const node = walker.currentNode;
+      parts.push({ node, full: node.nodeValue });
+      total += node.nodeValue.length;
+    }
+    if (reduce || !total) return el;
+
+    parts.forEach((p) => { p.node.nodeValue = ''; });
+    el.classList.add('cw__msg--typing');
+
+    // Longer answers take bigger bites so the pace stays ~1.5s regardless.
+    const perTick = Math.max(1, Math.ceil(total / 95));
+    let idx = 0;
+    let within = 0;
+
+    const tick = () => {
+      let budget = perTick;
+      while (budget > 0 && idx < parts.length) {
+        const part = parts[idx];
+        const take = Math.min(budget, part.full.length - within);
+        within += take;
+        budget -= take;
+        part.node.nodeValue = part.full.slice(0, within);
+        if (within >= part.full.length) { idx++; within = 0; }
+      }
+      log.scrollTop = log.scrollHeight;
+      if (idx < parts.length) setTimeout(tick, 16);
+      else el.classList.remove('cw__msg--typing');
+    };
+
+    setTimeout(tick, 16);
+    return el;
+  };
+
+  const answer = (q) => {
+    const s = q.toLowerCase();
+    let best = null, bestScore = 0;
+    for (const item of KB) {
+      const score = item.keys.reduce((n, k) => (s.includes(k) ? n + k.length : n), 0);
+      if (score > bestScore) { bestScore = score; best = item; }
+    }
+    return best ? best.a : FALLBACK;
+  };
+
+  const reply = (q) => {
+    const typing = document.createElement('div');
+    typing.className = 'cw__msg cw__msg--bot cw__typing';
+    typing.innerHTML = '<span></span><span></span><span></span>';
+    log.appendChild(typing);
+    log.scrollTop = log.scrollHeight;
+    setTimeout(() => { typing.remove(); typeBubble(answer(q), 'bot'); }, reduce ? 120 : 520);
+  };
+
+  const ask = (q) => { bubble(q.replace(/</g, '&lt;'), 'me'); reply(q); };
+
+  const setOpen = (open) => {
+    fab.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+    root.classList.remove('cw--nudge');
+    if (open) {
+      if (!greeted) { greeted = true; setTimeout(() => typeBubble(GREETING, 'bot'), 260); }
+      input.focus();
+    } else {
+      fab.focus();
+    }
+  };
+
+  fab.addEventListener('click', () => setOpen(panel.hidden));
+  closeB.addEventListener('click', () => setOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !panel.hidden) setOpen(false);
+  });
+
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const q = input.value.trim();
+    if (!q) return;
+    input.value = '';
+    ask(q);
+  });
+
+  document.querySelectorAll('[data-cw-ask]').forEach((chip) => {
+    chip.addEventListener('click', () => ask(chip.dataset.cwAsk));
+  });
+
+  if (!reduce) setTimeout(() => root.classList.add('cw--nudge'), 2600);
+  }
+
+  initChat();
+  document.addEventListener('astro:page-load', initChat);
+</script>

@@ -2,6 +2,7 @@
 const links = [
   { href: '/about',           label: 'About' },
   { href: '/services',        label: 'Services' },
+  { href: '/readiness',       label: 'Readiness Check' },
   { href: '/resource-centre', label: 'Resource Centre' },
   { href: '/contact',         label: 'Contact' },
 ];
@@ -45,9 +46,15 @@ const path = Astro.url.pathname;
     background: rgba(246, 243, 239, 0.86);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid transparent;
-    transition: border-color 0.3s ease, background-color 0.3s ease;
+    transition: border-color 0.3s ease, background-color 0.3s ease,
+                transform 0.4s cubic-bezier(0.22, 0.61, 0.36, 1);
   }
   .nav[data-scrolled] { border-bottom-color: var(--rule); }
+  .nav[data-hidden] { transform: translateY(-100%); }
+  @media (prefers-reduced-motion: reduce) {
+    .nav { transition: none; }
+    .nav[data-hidden] { transform: none; }
+  }
 
   .nav__inner {
     display: flex;
@@ -145,12 +152,6 @@ const path = Astro.url.pathname;
   }
   .nav__drawer .btn { margin-top: 1.2rem; align-self: flex-start; }
 
-  .sr-only {
-    position: absolute; width: 1px; height: 1px;
-    padding: 0; margin: -1px; overflow: hidden;
-    clip: rect(0,0,0,0); white-space: nowrap; border: 0;
-  }
-
   @media (max-width: 900px) {
     .nav__links, .nav__cta { display: none; }
     .nav__toggle { display: flex; }
@@ -158,20 +159,52 @@ const path = Astro.url.pathname;
 </style>
 
 <script>
-  const nav = document.querySelector('[data-nav]');
-  const toggle = document.querySelector('[data-toggle]');
-  const drawer = document.querySelector('[data-drawer]');
+  function initNav() {
+    const nav = document.querySelector('[data-nav]');
+    const toggle = document.querySelector('[data-toggle]');
+    const drawer = document.querySelector('[data-drawer]');
+    if (!nav || !toggle || !drawer) return;
 
-  toggle?.addEventListener('click', () => {
-    const open = toggle.getAttribute('aria-expanded') === 'true';
-    toggle.setAttribute('aria-expanded', String(!open));
-    drawer.hidden = open;
-  });
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      drawer.hidden = open;
+    });
 
-  const onScroll = () => {
-    if (window.scrollY > 8) nav?.setAttribute('data-scrolled', '');
-    else nav?.removeAttribute('data-scrolled');
-  };
-  onScroll();
-  window.addEventListener('scroll', onScroll, { passive: true });
+    // Close the drawer when a link is taken, since ClientRouter keeps the page alive.
+    drawer.querySelectorAll('a').forEach((a) =>
+      a.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        drawer.hidden = true;
+      })
+    );
+
+    let last = window.scrollY;
+    let ticking = false;
+
+    const update = () => {
+      const y = window.scrollY;
+      if (y > 8) nav.setAttribute('data-scrolled', '');
+      else nav.removeAttribute('data-scrolled');
+
+      // Retreat on the way down, return on the way up — but never while the
+      // mobile drawer is open, and never right at the top.
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      if (!open && y > 220 && y > last + 6) nav.setAttribute('data-hidden', '');
+      else if (y < last - 6 || y <= 220) nav.removeAttribute('data-hidden');
+
+      last = y;
+      ticking = false;
+    };
+
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    };
+
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+
+  initNav();
+  document.addEventListener('astro:page-load', initNav);
 </script>
